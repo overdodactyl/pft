@@ -108,6 +108,15 @@
 #' `<measure>_pred_<year>` column, so the spirometry reference values
 #' must be computable for that row.
 #'
+#' If any of the sex / age / height columns cannot be found, the
+#' reference-value stage is skipped and a message names the missing
+#' columns. The remaining stages still run on whatever columns are
+#' present (e.g. precomputed z-scores). Column names are not guessed:
+#' map them with the `sex`, `age`, and `height` arguments. To silence
+#' the message for a deliberate partial run, use
+#' `suppressMessages(pft_interpret(...), classes =
+#' "pft_message_reference_skipped")`.
+#'
 #' Diffusion units follow `SI.units`; measured diffusion columns must
 #' already be in that unit system (see [pft_diffusion()]).
 #'
@@ -177,7 +186,10 @@ interpret_reference_values <- function(data, year, SI.units,
   sex_name    <- resolve_column_name(sex_q,    "sex")
   age_name    <- resolve_column_name(age_q,    "age")
   height_name <- resolve_column_name(height_q, "height")
-  if (!all(c(sex_name, age_name, height_name) %in% colnames(data))) {
+  demog <- c(sex = sex_name, age = age_name, height = height_name)
+  missing_roles <- names(demog)[!demog %in% colnames(data)]
+  if (length(missing_roles) > 0) {
+    inform_reference_skipped(demog[missing_roles])
     return(data)
   }
   data <- pft_spirometry(data, year = year,
@@ -189,6 +201,34 @@ interpret_reference_values <- function(data, year, SI.units,
   pft_diffusion(data, SI.units = SI.units,
                  sex = !!sex_q, age = !!age_q,
                  height = !!height_q)
+}
+
+# Tell the caller that the reference-value stage was skipped and which
+# demographic columns were not found. Only reports: it does not guess
+# at alternative column names. `missing` is a named character vector
+# (role -> column name looked up). Signalled as a classed message so
+# deliberate partial runs (e.g. precomputed z-scores, no demographics)
+# can mute it with
+# suppressMessages(..., classes = "pft_message_reference_skipped").
+inform_reference_skipped <- function(missing) {
+  rlang::inform(
+    c(
+      sprintf(
+        "pft_interpret(): reference values not computed; column(s) not found: %s.",
+        paste(ifelse(missing == names(missing),
+                     sprintf("'%s'", missing),
+                     sprintf("'%s' (for `%s`)", missing, names(missing))),
+              collapse = ", ")
+      ),
+      i = sprintf(
+        "Map demographic columns with the %s argument(s), e.g. `%s = <column>`.",
+        paste(sprintf("`%s`", names(missing)), collapse = ", "),
+        names(missing)[1]
+      )
+    ),
+    class = "pft_message_reference_skipped",
+    missing = missing
+  )
 }
 
 # Stage 2: per-measure severity. The 2022 grader consumes z-scores; the
