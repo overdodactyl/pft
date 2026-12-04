@@ -154,7 +154,13 @@ pft_interpret <- function(data, year = 2022, SI.units = FALSE,
   data <- interpret_prism(data, year)
   data <- interpret_bdr(data, standard, year)
 
-  new_pft_result(data)
+  demog_cols <- c(
+    sex    = resolve_column_name(sex_q,    "sex"),
+    age    = resolve_column_name(age_q,    "age"),
+    height = resolve_column_name(height_q, "height"),
+    race   = resolve_column_name(race_q,   "race")
+  )
+  new_pft_result(data, demog_cols)
 }
 
 

@@ -2,10 +2,29 @@
 # behaves like a tibble for downstream wrangling but prints a
 # clinician-friendly summary at the REPL.
 
-new_pft_result <- function(x) {
+#
+# `demog_cols` records which input columns pft_interpret() resolved as
+# the demographics: a named character vector with names "sex", "age",
+# "height", "race", each giving the caller's column name (e.g.
+# c(age = "ageatvisit", height = "height_cm", ...)). The print method
+# reads it for the "Patient:" header. Without it, the header would use
+# the canonical column names and could pick up an unrelated column,
+# e.g. a height in metres when height = "height_cm" was supplied.
+new_pft_result <- function(x, demog_cols = NULL) {
   if (!inherits(x, "tbl_df")) x <- tibble::as_tibble(x)
   class(x) <- c("pft_result", class(x))
+  if (!is.null(demog_cols)) attr(x, "pft_demog_cols") <- demog_cols
   x
+}
+
+# Demographic column names for the print header: the mapping recorded
+# by pft_interpret() when present, else the canonical names.
+pft_demog_cols <- function(x) {
+  cols <- attr(x, "pft_demog_cols", exact = TRUE)
+  if (is.null(cols)) {
+    cols <- c(sex = "sex", age = "age", height = "height", race = "race")
+  }
+  cols
 }
 
 #' @export
@@ -26,9 +45,10 @@ print.pft_result <- function(x, ...) {
     return(invisible(x))
   }
   cat("<pft_result>\n")
+  demog_cols <- pft_demog_cols(x)
   for (i in seq_len(nrow(x))) {
     if (nrow(x) > 1) cat("\n--- Row", i, "---\n")
-    print_pft_row(x[i, , drop = FALSE])
+    print_pft_row(x[i, , drop = FALSE], demog_cols)
   }
   cat("\nUse `as_tibble(x)` or `as.data.frame(x)` for the full output (",
       ncol(x), " columns).\n", sep = "")
@@ -37,13 +57,16 @@ print.pft_result <- function(x, ...) {
 
 # Render one patient row as a compact clinical-style block. Falls back
 # gracefully when some columns are absent.
-print_pft_row <- function(row) {
-  # Demographic header
+print_pft_row <- function(row, demog_cols = pft_demog_cols(row)) {
+  # Demographic header, read from the columns the caller mapped (see
+  # new_pft_result()).
+  has <- function(key) demog_cols[[key]] %in% colnames(row)
+  val <- function(key) row[[demog_cols[[key]]]]
   hdr_parts <- c()
-  if ("age" %in% colnames(row))    hdr_parts <- c(hdr_parts, sprintf("%g yo", row$age))
-  if ("sex" %in% colnames(row))    hdr_parts <- c(hdr_parts, row$sex)
-  if ("height" %in% colnames(row)) hdr_parts <- c(hdr_parts, sprintf("%g cm", row$height))
-  if ("race" %in% colnames(row))   hdr_parts <- c(hdr_parts, row$race)
+  if (has("age"))    hdr_parts <- c(hdr_parts, sprintf("%g yo", val("age")))
+  if (has("sex"))    hdr_parts <- c(hdr_parts, as.character(val("sex")))
+  if (has("height")) hdr_parts <- c(hdr_parts, sprintf("%g cm", val("height")))
+  if (has("race"))   hdr_parts <- c(hdr_parts, as.character(val("race")))
   if (length(hdr_parts) > 0) {
     cat("Patient:", paste(hdr_parts, collapse = ", "), "\n\n")
   }
@@ -309,7 +332,9 @@ dplyr_reconstruct.pft_result <- function(data, template) {
   class(data) <- setdiff(class(data), "pft_result")
   has_pft_cols <- any(grepl("_pred(?:_[0-9]+)?$", colnames(data))) ||
                   any(grepl("_zscore(?:_[0-9]+)?$", colnames(data)))
-  if (has_pft_cols) return(new_pft_result(data))
+  if (has_pft_cols) {
+    return(new_pft_result(data, attr(template, "pft_demog_cols", exact = TRUE)))
+  }
   # Demote to a plain tibble. Some dplyr verbs (summarise, count) hand
   # us a bare data.frame here -- normalise so the caller still gets a
   # tibble.
