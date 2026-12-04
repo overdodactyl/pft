@@ -162,6 +162,14 @@ used for BDR. Under `standard = "2022"` the BDR denominator is the
 `<measure>_pred_<year>` column, so the spirometry reference values must
 be computable for that row.
 
+If any of the sex / age / height columns cannot be found, the
+reference-value stage is skipped and a message names the missing
+columns. The remaining stages still run on whatever columns are present
+(e.g. precomputed z-scores). Column names are not guessed: map them with
+the `sex`, `age`, and `height` arguments. To silence the message for a
+deliberate partial run, use
+`suppressMessages(pft_interpret(...), classes = "pft_message_reference_skipped")`.
+
 Diffusion units follow `SI.units`; measured diffusion columns must
 already be in that unit system (see
 [`pft_diffusion()`](https://overdodactyl.github.io/pft/reference/pft_diffusion.md)).

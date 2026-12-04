@@ -303,6 +303,13 @@ records, or curve shape, and the <code>_measured</code> columns are not used
 for BDR. Under <code>standard = "2022"</code> the BDR denominator is the
 <code>&lt;measure&gt;_pred_&lt;year&gt;</code> column, so the spirometry reference values
 must be computable for that row.</p>
+<p>If any of the sex / age / height columns cannot be found, the
+reference-value stage is skipped and a message names the missing
+columns. The remaining stages still run on whatever columns are
+present (e.g. precomputed z-scores). Column names are not guessed:
+map them with the <code>sex</code>, <code>age</code>, and <code>height</code> arguments. To silence
+the message for a deliberate partial run, use
+<code>suppressMessages(pft_interpret(...), classes = "pft_message_reference_skipped")</code>.</p>
 <p>Diffusion units follow <code>SI.units</code>; measured diffusion columns must
 already be in that unit system (see <code><a href="pft_diffusion.html">pft_diffusion()</a></code>).</p>
 <p>No fixed number of decimal places is required for any numeric

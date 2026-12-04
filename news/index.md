@@ -2,6 +2,16 @@
 
 ## pft (development version)
 
+- [`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md):
+  if the sex / age / height columns can’t all be found, a message now
+  names the missing columns and the arguments for mapping them.
+  Previously the reference-value stage was skipped silently, so the
+  input came back with no explanation
+  ([\#3](https://github.com/overdodactyl/pft/issues/3)). Column names
+  are still not guessed, and the remaining stages still run on whatever
+  columns are present. Mute the message for deliberate partial runs with
+  `suppressMessages(..., classes = "pft_message_reference_skipped")`.
+
 - `print.pft_result()`: the “Patient:” header now reads the demographic
   columns passed to
   [`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md)
