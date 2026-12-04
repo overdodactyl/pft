@@ -86,3 +86,49 @@ test_that("pft_interpret year=2012 emits 2012 columns and uses them for BDR", {
   expect_true("fev1_pred_2012" %in% colnames(out))
   expect_true("fev1_bdr_pct" %in% colnames(out))
 })
+
+
+# Missing demographic columns are reported, not guessed (#3) ---------------
+
+demog_unmapped <- data.frame(
+  sex = "M", ageatvisit = 45, height = 178, race = "Caucasian",
+  fev1_measured = 2.5, fvc_measured = 3.8
+)
+
+test_that("pft_interpret() reports demographic columns it cannot find", {
+  expect_message(
+    out <- pft_interpret(demog_unmapped),
+    class = "pft_message_reference_skipped"
+  )
+  expect_false(any(grepl("_pred", colnames(out))))
+  cnd <- rlang::catch_cnd(pft_interpret(demog_unmapped),
+                          "pft_message_reference_skipped")
+  expect_identical(cnd$missing, c(age = "age"))
+  expect_match(conditionMessage(cnd), "not found: 'age'.", fixed = TRUE)
+})
+
+test_that("the message names every missing column, including all three", {
+  d <- data.frame(Sex = "M", Age = 45, Height = 178, fev1_zscore = -2)
+  cnd <- rlang::catch_cnd(pft_interpret(d), "pft_message_reference_skipped")
+  expect_identical(cnd$missing,
+                   c(sex = "sex", age = "age", height = "height"))
+})
+
+test_that("the message reports the caller's mapped name when it is absent", {
+  cnd <- rlang::catch_cnd(pft_interpret(demog_unmapped, age = ageatvist),
+                          "pft_message_reference_skipped")
+  expect_identical(cnd$missing, c(age = "ageatvist"))
+  expect_match(conditionMessage(cnd), "'ageatvist' (for `age`)", fixed = TRUE)
+})
+
+test_that("no message when the demographics resolve", {
+  expect_no_message(pft_interpret(demog_unmapped, age = ageatvisit),
+                    class = "pft_message_reference_skipped")
+})
+
+test_that("partial runs still apply later stages and can mute the message", {
+  d <- data.frame(fev1_zscore = -2.8)
+  out <- suppressMessages(pft_interpret(d),
+                          classes = "pft_message_reference_skipped")
+  expect_true("fev1_severity" %in% colnames(out))
+})
