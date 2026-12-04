@@ -1,3 +1,12 @@
+# pft (development version)
+
+* `print.pft_result()`: the "Patient:" header now reads the demographic
+  columns passed to `pft_interpret()` (e.g. `age = ageatvisit`,
+  `height = "height_cm"`) instead of columns literally named `age`,
+  `sex`, `height`, and `race`. Previously a remapped age was left out of
+  the header, and a remapped height could be replaced by an unrelated
+  `height` column. Display only: computed values are unchanged.
+
 # pft 1.0.4
 
 Documentation and test patch release incorporating peer-review
