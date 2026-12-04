@@ -162,3 +162,43 @@ test_that("fmt_num handles NULL / length-0 / NA inputs", {
   # Sanity check: a numeric value still formats with 3 significant digits.
   expect_match(pft:::fmt_num(1.23456), "1\\.23")
 })
+
+
+# Demographic header honours caller column mappings -------------------------
+
+mapped <- data.frame(
+  sex        = "F",
+  ageatvisit = 62,
+  height     = 1.62,   # decoy: metres, not the column passed to pft_interpret()
+  height_cm  = 162,
+  race       = "Caucasian",
+  fev1_measured = 1.8,
+  fvc_measured  = 2.4
+)
+
+test_that("print header uses the age/height columns passed to pft_interpret()", {
+  res <- pft_interpret(mapped, age = ageatvisit, height = "height_cm")
+  hdr <- grep("Patient:", capture.output(print(res)), value = TRUE)
+  expect_match(hdr, "62 yo", fixed = TRUE)
+  expect_match(hdr, "162 cm", fixed = TRUE)
+  expect_false(grepl("1.62 cm", hdr, fixed = TRUE))
+})
+
+test_that("print header matches between a mapped call and a renamed frame", {
+  via_args <- pft_interpret(mapped, age = ageatvisit, height = "height_cm")
+  renamed  <- mapped[, setdiff(colnames(mapped), "height")]
+  names(renamed)[names(renamed) == "ageatvisit"] <- "age"
+  names(renamed)[names(renamed) == "height_cm"]  <- "height"
+  via_rename <- pft_interpret(renamed)
+  hdr <- function(r) grep("Patient:", capture.output(print(r)), value = TRUE)
+  expect_identical(hdr(via_args), hdr(via_rename))
+})
+
+test_that("demographic column mapping survives dplyr verbs", {
+  skip_if_not_installed("dplyr")
+  res <- pft_interpret(mapped, age = ageatvisit, height = "height_cm")
+  filtered <- dplyr::filter(res, sex == "F")
+  hdr <- grep("Patient:", capture.output(print(filtered)), value = TRUE)
+  expect_match(hdr, "62 yo", fixed = TRUE)
+  expect_match(hdr, "162 cm", fixed = TRUE)
+})
