@@ -15,11 +15,12 @@ also contains any of \code{frc_measured}, \code{tlc_measured}, \code{rv_measured
 the corresponding measured value is used to compute a z-score and
 percent-predicted (see Value).}
 
-\item{sex, age, height}{Column references. By default \code{pft_volumes()}
+\item{sex, age, height}{Column references for sex (\code{"M"} / \code{"F"}), age
+(years), and height (\strong{centimetres}). By default \code{pft_volumes()}
 reads from \code{sex}, \code{age}, and \code{height}. Override via a bare name
 (\code{sex = Sex}), a string (\code{sex = "Sex"}), or an rlang injection
 (\code{sex = !!my_var}). The user's original column names are preserved
-in the output.}
+in the output. See "Demographic input columns" for accepted values.}
 }
 \value{
 The original data frame with extra columns appended for each
@@ -38,6 +39,30 @@ additional columns are emitted:
 \code{pft_volumes()} computes ATS-compliant upper and lower normal limits
 for lung volume measures including FRC, TLC, RV, ERV, IC, and VC.
 }
+\section{Demographic input columns}{
+
+Read from the columns named by the \code{sex}, \code{age}, and \code{height}
+arguments (by default the columns with those names). Values must
+already be in the units below. \code{pft} does not detect or convert
+units.
+\itemize{
+\item \code{sex} (character): \code{"M"} or \code{"F"}. Case and whitespace variants,
+and \code{"male"} / \code{"man"} / \code{"boy"} / \code{"female"} / \code{"woman"} /
+\code{"girl"}, are normalised to \code{"M"} / \code{"F"} with a warning.
+Unrecognised values become \code{NA}, with a warning.
+\item \code{age} (numeric): years; decimals allowed. Reference values are computed for ages 5-80; rows outside that range get \code{NA}.
+\item \code{height} (numeric): \strong{centimetres}.
+}
+
+Rows with \code{NA} in a demographic column get \code{NA} reference values.
+A height entered in metres or inches is not caught: it produces
+near-zero or otherwise meaningless reference values with no error.
+\code{pft} does not screen inputs for physiologic plausibility.
+
+See \code{vignette("input-format")} for the full input specification,
+including units for the \verb{<measure>_measured} columns.
+}
+
 \section{Applicability (source population)}{
 
 The GLI 2021 static lung-volume equations were derived from 7,190

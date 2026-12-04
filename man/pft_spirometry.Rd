@@ -34,12 +34,14 @@ percent-predicted for that measure (see Value).}
 to \code{2022} (the race-neutral GLI Global equations, Bowerman et al.
 2023).}
 
-\item{sex, age, height, race}{Column references. By default
-\code{pft_spirometry()} reads from \code{sex}, \code{age}, \code{height}, and (for GLI
-2012) \code{race}. If your data frame names them differently, override
+\item{sex, age, height, race}{Column references for sex (\code{"M"} / \code{"F"}),
+age (years), height (\strong{centimetres}), and (for GLI 2012) race.
+By default \code{pft_spirometry()} reads from \code{sex}, \code{age}, \code{height},
+and \code{race}. If your data frame names them differently, override
 via a bare name (\code{sex = Sex}), a string (\code{sex = "Sex"}), or an
 rlang injection (\code{sex = !!my_var}). The user's original column
-names are preserved in the output.}
+names are preserved in the output. See "Demographic input
+columns" for accepted values.}
 }
 \value{
 The original data frame with extra columns appended for each
@@ -60,6 +62,35 @@ additional columns are emitted:
 \code{pft_spirometry()} computes  ATS-compliant upper and lower normal limits
 for common spirometry measures including FEV1, FVC, FEV1/FVC, FEF2575, and FEF75.
 }
+\section{Demographic input columns}{
+
+Read from the columns named by the \code{sex}, \code{age}, \code{height}, and \code{race}
+arguments (by default the columns with those names). Values must
+already be in the units below. \code{pft} does not detect or convert
+units.
+\itemize{
+\item \code{sex} (character): \code{"M"} or \code{"F"}. Case and whitespace variants,
+and \code{"male"} / \code{"man"} / \code{"boy"} / \code{"female"} / \code{"woman"} /
+\code{"girl"}, are normalised to \code{"M"} / \code{"F"} with a warning.
+Unrecognised values become \code{NA}, with a warning.
+\item \code{age} (numeric): years; decimals allowed. Reference values are computed for ages 3-95 (3-90 for FEF25-75 and FEF75); rows outside that range get \code{NA}.
+\item \code{height} (numeric): \strong{centimetres}.
+\item \code{race} (character): Required when \code{year = 2012}; ignored when \code{year = 2022}. One of \code{"Caucasian"}, \code{"AfrAm"},
+\code{"NEAsia"}, \code{"SEAsia"}, \code{"Other/mixed"}. Case variants and common
+synonyms (e.g. \code{"white"}, \code{"black"}, \code{"asian"}, \code{"other"},
+\code{"mixed"}) are normalised with a warning. Unrecognised values
+become \code{NA}, with a warning.
+}
+
+Rows with \code{NA} in a demographic column get \code{NA} reference values.
+A height entered in metres or inches is not caught: it produces
+near-zero or otherwise meaningless reference values with no error.
+\code{pft} does not screen inputs for physiologic plausibility.
+
+See \code{vignette("input-format")} for the full input specification,
+including units for the \verb{<measure>_measured} columns.
+}
+
 \examples{
 data <- data.frame(sex=c("M","F"),
                    age=c(30.1,5.1),

@@ -1,5 +1,16 @@
 # pft (development version)
 
+* Documentation: `pft_spirometry()`, `pft_volumes()`, `pft_diffusion()`,
+  and `pft_interpret()` gain a "Demographic input columns" help section.
+  It lists units (height in centimetres, age in years), accepted and
+  auto-normalised sex / race values, each function's age range, and the
+  fact that a height in metres gives near-zero reference values without
+  an error. The `sex` / `age` / `height` parameter descriptions now
+  state units directly. Previously this information was only in
+  `vignette("input-format")`. That vignette also no longer says
+  `pft_interpret()` errors on missing demographics: it skips them with
+  a message.
+
 * `pft_interpret()`: if the sex / age / height columns can't all be
   found, a message now names the missing columns and the arguments for
   mapping them. Previously the reference-value stage was skipped

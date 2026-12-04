@@ -79,12 +79,18 @@
 #'   controlled by `year`) -- only the downstream interpretive logic.
 #'   Useful for reclassification analyses comparing the two standards
 #'   on the same cohort.
-#' @param sex,age,height,race Column references. By default
-#'   `pft_interpret()` reads from `sex`, `age`, `height`, and (for
-#'   `year = 2012`) `race`. Override via a bare name (`sex = Sex`), a
+#' @param sex,age,height,race Column references for sex (`"M"` / `"F"`),
+#'   age (years), height (**centimetres**), and (for `year = 2012`)
+#'   race. By default `pft_interpret()` reads from `sex`, `age`,
+#'   `height`, and `race`. Override via a bare name (`sex = Sex`), a
 #'   string (`sex = "Sex"`), or an rlang injection (`sex = !!my_var`).
-#'   The `_measured`, `_pre`, and `_post` columns are still
-#'   auto-detected by name and not overridable.
+#'   See "Demographic input columns" for accepted values. The
+#'   `_measured`, `_pre`, and `_post` columns are still auto-detected
+#'   by name and not overridable.
+#'
+#' @template demographic-columns
+#' @templateVar age_range Reference values are computed for ages 3-95 for spirometry (3-90 for FEF25-75 and FEF75), 5-80 for lung volumes, and 5-90 for diffusion; rows outside a range get `NA` for that modality.
+#' @templateVar race Required when `year = 2012`; ignored when `year = 2022`.
 #'
 #' @return The original data frame with every applicable reference value,
 #'   z-score, percent predicted, severity grade, pattern label, PRISm

@@ -24,12 +24,18 @@
 #'    to `2022` (the race-neutral GLI Global equations, Bowerman et al.
 #'    2023).
 #'
-#' @param sex,age,height,race Column references. By default
-#'    `pft_spirometry()` reads from `sex`, `age`, `height`, and (for GLI
-#'    2012) `race`. If your data frame names them differently, override
+#' @param sex,age,height,race Column references for sex (`"M"` / `"F"`),
+#'    age (years), height (**centimetres**), and (for GLI 2012) race.
+#'    By default `pft_spirometry()` reads from `sex`, `age`, `height`,
+#'    and `race`. If your data frame names them differently, override
 #'    via a bare name (`sex = Sex`), a string (`sex = "Sex"`), or an
 #'    rlang injection (`sex = !!my_var`). The user's original column
-#'    names are preserved in the output.
+#'    names are preserved in the output. See "Demographic input
+#'    columns" for accepted values.
+#'
+#' @template demographic-columns
+#' @templateVar age_range Reference values are computed for ages 3-95 (3-90 for FEF25-75 and FEF75); rows outside that range get `NA`.
+#' @templateVar race Required when `year = 2012`; ignored when `year = 2022`.
 #'
 #' @return The original data frame with extra columns appended for each
 #'    measure. Every output column carries the GLI year as a suffix so

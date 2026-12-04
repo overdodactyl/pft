@@ -19,11 +19,16 @@
 #'   (`kco_tr`) in mL/min/mmHg/L, VA in L. `TRUE` (SI): TLCO in
 #'   mmol/min/kPa, KCO (`kco_si`) in mmol/min/kPa/L, VA in L.
 #'
-#' @param sex,age,height Column references. By default `pft_diffusion()`
+#' @param sex,age,height Column references for sex (`"M"` / `"F"`), age
+#'   (years), and height (**centimetres**). By default `pft_diffusion()`
 #'   reads from `sex`, `age`, and `height`. Override via a bare name
 #'   (`sex = Sex`), a string (`sex = "Sex"`), or an rlang injection
 #'   (`sex = !!my_var`). The user's original column names are preserved
-#'   in the output.
+#'   in the output. See "Demographic input columns" for accepted values.
+#'
+#' @template demographic-columns
+#' @templateVar age_range Reference values are computed for ages 5-90; rows outside that range get `NA`.
+#' @templateVar race none
 #'
 #' @return The original data frame with extra columns appended for each
 #'   measure:
