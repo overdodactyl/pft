@@ -23,12 +23,15 @@ bibentry(
   title   = "pft: Reference Values and Interpretation for Pulmonary Function Tests",
   author  = c(person("Pat", "Johnson"),
               person("Scott", "Helgeson")),
-  year    = format(Sys.Date(), "%Y"),
+  # Release year of the version whose DOI is below. Fixed (not
+  # Sys.Date()) so the citation doesn't change with the date it's
+  # generated; bump together with the DOI.
+  year    = 2026,
   note    = sprintf(paste0("R package version %s (Zenodo concept DOI: ",
                            "10.5281/zenodo.21196107)"), meta$Version),
   url     = "https://CRAN.R-project.org/package=pft",
-  # Version-specific DOI for v1.0.5; bump when a new release is
-  # published on Zenodo.
+  # Version-specific DOI for v1.0.5; bump (with `year`) when a new
+  # release is published on Zenodo.
   doi     = "10.5281/zenodo.24850685",
   header  = "A specific software version (Zenodo archive):"
 )
