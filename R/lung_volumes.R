@@ -12,11 +12,16 @@
 #'   the corresponding measured value is used to compute a z-score and
 #'   percent-predicted (see Value).
 #'
-#' @param sex,age,height Column references. By default `pft_volumes()`
+#' @param sex,age,height Column references for sex (`"M"` / `"F"`), age
+#'   (years), and height (**centimetres**). By default `pft_volumes()`
 #'   reads from `sex`, `age`, and `height`. Override via a bare name
 #'   (`sex = Sex`), a string (`sex = "Sex"`), or an rlang injection
 #'   (`sex = !!my_var`). The user's original column names are preserved
-#'   in the output.
+#'   in the output. See "Demographic input columns" for accepted values.
+#'
+#' @template demographic-columns
+#' @templateVar age_range Reference values are computed for ages 5-80; rows outside that range get `NA`.
+#' @templateVar race none
 #'
 #' @return The original data frame with extra columns appended for each
 #'   measure:
