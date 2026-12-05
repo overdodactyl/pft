@@ -33,17 +33,21 @@ keywords:
   - GLI
   - ATS-ERS
   - clinical-interpretation
+# The SoftwareX article is the preferred citation. The top-level fields
+# above describe the software itself (version-specific Zenodo DOI).
 preferred-citation:
-  type: software
-  title: "pft: Reference Values and Interpretation for Pulmonary Function Tests"
+  type: article
+  title: "pft: An R package for reference values and interpretation of pulmonary function tests"
   authors:
-    - given-names: Pat
+    - given-names: Patrick W.
       family-names: Johnson
       orcid: "https://orcid.org/0000-0001-8365-1375"
-    - given-names: Scott
+    - given-names: Scott A.
       family-names: Helgeson
       orcid: "https://orcid.org/0000-0001-7590-2293"
-  url: "https://github.com/overdodactyl/pft"
-  version: "1.0.5"
-  doi: "10.5281/zenodo.24850685"
-  notes: "R package version 1.0.5 (Zenodo concept DOI: 10.5281/zenodo.21196107)"
+  journal: SoftwareX
+  volume: 36
+  start: "103217"
+  year: 2026
+  doi: "10.1016/j.softx.2026.103217"
+  url: "https://www.sciencedirect.com/science/article/pii/S2352711026007077"

@@ -8,7 +8,6 @@
 [![pkgdown](https://github.com/overdodactyl/pft/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/overdodactyl/pft/actions/workflows/pkgdown.yaml)
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![DOI (latest)](https://zenodo.org/badge/DOI/10.5281/zenodo.21196107.svg)](https://doi.org/10.5281/zenodo.21196107)
-[![DOI (v1.0.5)](https://zenodo.org/badge/DOI/10.5281/zenodo.24850685.svg)](https://doi.org/10.5281/zenodo.24850685)
 <!-- badges: end -->
 
 Compute ATS / ERS-compliant reference values, lower/upper limits of normal,
@@ -238,15 +237,23 @@ truth from the official GLI web calculator at
 
 ## Citations
 
-The tagged v1.0.5 source release is archived on Zenodo at
+To cite `pft` in publications, please use the SoftwareX article:
+
+- **Johnson PW, Helgeson SA.** pft: An R package for reference values and
+  interpretation of pulmonary function tests. *SoftwareX.*
+  2026;36:103217.
+  [doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217)
+
+To cite a specific version of the software, use its Zenodo DOI. The
+tagged v1.0.5 source release is archived on Zenodo at
 [doi:10.5281/zenodo.24850685](https://doi.org/10.5281/zenodo.24850685).
 The Zenodo concept DOI
 [10.5281/zenodo.21196107](https://doi.org/10.5281/zenodo.21196107)
 is version-agnostic and always resolves to the latest archived
 release. Use the version-specific DOI when citing a specific version
 of the software; use the concept DOI when a version-agnostic reference
-is preferred. `citation("pft")` returns a `bibentry` that includes the
-version-specific DOI.
+is preferred. `citation("pft")` returns the SoftwareX article, the
+version-specific Zenodo entry, and the reference standards below.
 
 Reference equations:
 

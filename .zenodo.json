@@ -32,6 +32,12 @@
       "identifier": "https://github.com/overdodactyl/pft",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/j.softx.2026.103217",
+      "relation": "isDescribedBy",
+      "scheme": "doi",
+      "resource_type": "publication-article"
     }
   ]
 }
