@@ -8,7 +8,7 @@
 [![pkgdown](https://github.com/overdodactyl/pft/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/overdodactyl/pft/actions/workflows/pkgdown.yaml)
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![DOI (latest)](https://zenodo.org/badge/DOI/10.5281/zenodo.21196107.svg)](https://doi.org/10.5281/zenodo.21196107)
-[![DOI (v1.0.4)](https://zenodo.org/badge/DOI/10.5281/zenodo.23850844.svg)](https://doi.org/10.5281/zenodo.23850844)
+[![DOI (v1.0.5)](https://zenodo.org/badge/DOI/10.5281/zenodo.24850685.svg)](https://doi.org/10.5281/zenodo.24850685)
 <!-- badges: end -->
 
 Compute ATS / ERS-compliant reference values, lower/upper limits of normal,
@@ -238,8 +238,8 @@ truth from the official GLI web calculator at
 
 ## Citations
 
-The tagged v1.0.4 source release is archived on Zenodo at
-[doi:10.5281/zenodo.23850844](https://doi.org/10.5281/zenodo.23850844).
+The tagged v1.0.5 source release is archived on Zenodo at
+[doi:10.5281/zenodo.24850685](https://doi.org/10.5281/zenodo.24850685).
 The Zenodo concept DOI
 [10.5281/zenodo.21196107](https://doi.org/10.5281/zenodo.21196107)
 is version-agnostic and always resolves to the latest archived
