@@ -1,4 +1,8 @@
-# pft (development version)
+# pft 1.0.5
+
+Patch release addressing user feedback. Computed outputs and public
+function signatures are unchanged from 1.0.4. The only behaviour change
+is a new message from `pft_interpret()` when it skips reference values.
 
 * Documentation: `pft_spirometry()`, `pft_volumes()`, `pft_diffusion()`,
   and `pft_interpret()` gain a "Demographic input columns" help section.
