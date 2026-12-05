@@ -11,8 +11,10 @@
   year (2026) instead of the year in which the citation is generated.
 
 - `citation("pft")` now lists the SoftwareX article (Johnson & Helgeson,
-  2026, <doi:10.1016/j.softx.2026.103217>) as the preferred citation,
-  followed by the version-specific Zenodo archive entry.
+  2026,
+  [doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217))
+  as the preferred citation, followed by the version-specific Zenodo
+  archive entry.
 
 ## pft 1.0.5
 
