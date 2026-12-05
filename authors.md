@@ -16,6 +16,21 @@
 Source:
 [`inst/CITATION`](https://github.com/overdodactyl/pft/blob/main/inst/CITATION)
 
+Johnson P, Helgeson S (2026). “pft: An R package for reference values
+and interpretation of pulmonary function tests.” *SoftwareX*, **36**,
+103217.
+[doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217).
+
+    @Article{Johnson2026,
+      title = {pft: An R package for reference values and interpretation of pulmonary function tests},
+      author = {Patrick W. Johnson and Scott A. Helgeson},
+      journal = {SoftwareX},
+      year = {2026},
+      volume = {36},
+      pages = {103217},
+      doi = {10.1016/j.softx.2026.103217},
+    }
+
 Johnson P, Helgeson S (2026). *pft: Reference Values and Interpretation
 for Pulmonary Function Tests*.
 [doi:10.5281/zenodo.24850685](https://doi.org/10.5281/zenodo.24850685).

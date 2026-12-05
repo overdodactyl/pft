@@ -324,8 +324,19 @@ as `bibentry` objects, suitable for direct inclusion in publications.
 ``` r
 
 citation("pft")
-#> Please cite the underlying reference standard for whichever function(s)
-#> you use, in addition to (or instead of) the pft package itself.
+#> To cite pft in publications, please use the SoftwareX article. To cite
+#> a specific version of the software, use the Zenodo archive entry.
+#> Please also cite the underlying reference standard for whichever
+#> function(s) you use.
+#> 
+#> The pft package:
+#> 
+#>   Johnson P, Helgeson S (2026). "pft: An R package for reference values
+#>   and interpretation of pulmonary function tests." _SoftwareX_, *36*,
+#>   103217. doi:10.1016/j.softx.2026.103217
+#>   <https://doi.org/10.1016/j.softx.2026.103217>.
+#> 
+#> A specific software version (Zenodo archive):
 #> 
 #>   Johnson P, Helgeson S (2026). _pft: Reference Values and
 #>   Interpretation for Pulmonary Function Tests_.

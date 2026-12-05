@@ -49,6 +49,11 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="pft-development-version">pft (development version)<a class="anchor" aria-label="anchor" href="#pft-development-version"></a></h2>
+<ul><li>
+<code>citation("pft")</code> now lists the SoftwareX article (Johnson &amp; Helgeson, 2026, <a href="doi:10.1016/j.softx.2026.103217" class="uri">doi:10.1016/j.softx.2026.103217</a>) as the preferred citation, followed by the version-specific Zenodo archive entry.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.5" id="pft-105">pft 1.0.5<a class="anchor" aria-label="anchor" href="#pft-105"></a></h2>
 <p>Patch release addressing user feedback. Computed outputs and public function signatures are unchanged from 1.0.4. The only behaviour change is a new message from <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> when it skips reference values.</p>
 <ul><li><p>Documentation: <code><a href="../reference/pft_spirometry.html">pft_spirometry()</a></code>, <code><a href="../reference/pft_volumes.html">pft_volumes()</a></code>, <code><a href="../reference/pft_diffusion.html">pft_diffusion()</a></code>, and <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> gain a “Demographic input columns” help section. It lists units (height in centimetres, age in years), accepted and auto-normalised sex / race values, each function’s age range, and the fact that a height in metres gives near-zero reference values without an error. The <code>sex</code> / <code>age</code> / <code>height</code> parameter descriptions now state units directly. Previously this information was only in <code><a href="../articles/input-format.html">vignette("input-format")</a></code>. That vignette also no longer says <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> errors on missing demographics: it skips them with a message.</p></li>
