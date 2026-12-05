@@ -7,6 +7,7 @@
 [![Codecov test coverage](https://codecov.io/gh/overdodactyl/pft/graph/badge.svg)](https://app.codecov.io/gh/overdodactyl/pft)
 [![pkgdown](https://github.com/overdodactyl/pft/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/overdodactyl/pft/actions/workflows/pkgdown.yaml)
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![SoftwareX](https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2026.103217-blue)](https://doi.org/10.1016/j.softx.2026.103217)
 [![DOI (latest)](https://zenodo.org/badge/DOI/10.5281/zenodo.21196107.svg)](https://doi.org/10.5281/zenodo.21196107)
 <!-- badges: end -->
 
