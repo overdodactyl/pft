@@ -262,8 +262,8 @@ ground truth from the official GLI web calculator at
 
 ## Citations
 
-The tagged v1.0.4 source release is archived on Zenodo at
-[doi:10.5281/zenodo.23850844](https://doi.org/10.5281/zenodo.23850844).
+The tagged v1.0.5 source release is archived on Zenodo at
+[doi:10.5281/zenodo.24850685](https://doi.org/10.5281/zenodo.24850685).
 The Zenodo concept DOI
 [10.5281/zenodo.21196107](https://doi.org/10.5281/zenodo.21196107) is
 version-agnostic and always resolves to the latest archived release. Use
