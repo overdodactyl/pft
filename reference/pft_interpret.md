@@ -132,10 +132,12 @@ pft_interpret(
 
 - sex, age, height, race:
 
-  Column references. By default `pft_interpret()` reads from `sex`,
-  `age`, `height`, and (for `year = 2012`) `race`. Override via a bare
-  name (`sex = Sex`), a string (`sex = "Sex"`), or an rlang injection
-  (`sex = !!my_var`). The `_measured`, `_pre`, and `_post` columns are
+  Column references for sex (`"M"` / `"F"`), age (years), height
+  (**centimetres**), and (for `year = 2012`) race. By default
+  `pft_interpret()` reads from `sex`, `age`, `height`, and `race`.
+  Override via a bare name (`sex = Sex`), a string (`sex = "Sex"`), or
+  an rlang injection (`sex = !!my_var`). See "Demographic input columns"
+  for accepted values. The `_measured`, `_pre`, and `_post` columns are
   still auto-detected by name and not overridable.
 
 ## Value
@@ -182,6 +184,40 @@ technical quality; see
 All outputs trace to a specific equation, table, or figure in Stanojevic
 et al. ERJ 2022 or the underlying GLI reference papers; see the
 `@references` blocks on the individual functions.
+
+## Demographic input columns
+
+Read from the columns named by the `sex`, `age`, `height`, and `race`
+arguments (by default the columns with those names). Values must already
+be in the units below. `pft` does not detect or convert units.
+
+- `sex` (character): `"M"` or `"F"`. Case and whitespace variants, and
+  `"male"` / `"man"` / `"boy"` / `"female"` / `"woman"` / `"girl"`, are
+  normalised to `"M"` / `"F"` with a warning. Unrecognised values become
+  `NA`, with a warning.
+
+- `age` (numeric): years; decimals allowed. Reference values are
+  computed for ages 3-95 for spirometry (3-90 for FEF25-75 and FEF75),
+  5-80 for lung volumes, and 5-90 for diffusion; rows outside a range
+  get `NA` for that modality.
+
+- `height` (numeric): **centimetres**.
+
+- `race` (character): Required when `year = 2012`; ignored when
+  `year = 2022`. One of `"Caucasian"`, `"AfrAm"`, `"NEAsia"`,
+  `"SEAsia"`, `"Other/mixed"`. Case variants and common synonyms (e.g.
+  `"white"`, `"black"`, `"asian"`, `"other"`, `"mixed"`) are normalised
+  with a warning. Unrecognised values become `NA`, with a warning.
+
+Rows with `NA` in a demographic column get `NA` reference values. A
+height entered in metres or inches is not caught: it produces near-zero
+or otherwise meaningless reference values with no error. `pft` does not
+screen inputs for physiologic plausibility.
+
+See
+[`vignette("input-format")`](https://overdodactyl.github.io/pft/articles/input-format.md)
+for the full input specification, including units for the
+`<measure>_measured` columns.
 
 ## References
 

@@ -87,11 +87,12 @@ mmol/min/kPa, KCO (<code>kco_si</code>) in mmol/min/kPa/L, VA in L.</p></dd>
 
 
 <dt id="arg-sex-age-height">sex, age, height<a class="anchor" aria-label="anchor" href="#arg-sex-age-height"></a></dt>
-<dd><p>Column references. By default <code>pft_diffusion()</code>
+<dd><p>Column references for sex (<code>"M"</code> / <code>"F"</code>), age
+(years), and height (<strong>centimetres</strong>). By default <code>pft_diffusion()</code>
 reads from <code>sex</code>, <code>age</code>, and <code>height</code>. Override via a bare name
 (<code>sex = Sex</code>), a string (<code>sex = "Sex"</code>), or an rlang injection
 (<code>sex = !!my_var</code>). The user's original column names are preserved
-in the output.</p></dd>
+in the output. See "Demographic input columns" for accepted values.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -105,6 +106,26 @@ additional columns are emitted:</p></li>
 <li><p><code>&lt;measure&gt;_zscore</code>:  LMS z-score <code>((measured/M)^L - 1) / (L*S)</code>.</p></li>
 <li><p><code>&lt;measure&gt;_pctpred</code>: percent predicted <code>(measured / pred) * 100</code>.</p></li>
 </ul></div>
+    <div class="section level2">
+    <h2 id="demographic-input-columns">Demographic input columns<a class="anchor" aria-label="anchor" href="#demographic-input-columns"></a></h2>
+
+
+<p>Read from the columns named by the <code>sex</code>, <code>age</code>, and <code>height</code>
+arguments (by default the columns with those names). Values must
+already be in the units below. <code>pft</code> does not detect or convert
+units.</p><ul><li><p><code>sex</code> (character): <code>"M"</code> or <code>"F"</code>. Case and whitespace variants,
+and <code>"male"</code> / <code>"man"</code> / <code>"boy"</code> / <code>"female"</code> / <code>"woman"</code> /
+<code>"girl"</code>, are normalised to <code>"M"</code> / <code>"F"</code> with a warning.
+Unrecognised values become <code>NA</code>, with a warning.</p></li>
+<li><p><code>age</code> (numeric): years; decimals allowed. Reference values are computed for ages 5-90; rows outside that range get <code>NA</code>.</p></li>
+<li><p><code>height</code> (numeric): <strong>centimetres</strong>.</p></li>
+</ul><p>Rows with <code>NA</code> in a demographic column get <code>NA</code> reference values.
+A height entered in metres or inches is not caught: it produces
+near-zero or otherwise meaningless reference values with no error.
+<code>pft</code> does not screen inputs for physiologic plausibility.</p>
+<p>See <code><a href="../articles/input-format.html">vignette("input-format")</a></code> for the full input specification,
+including units for the <code>&lt;measure&gt;_measured</code> columns.</p>
+    </div>
     <div class="section level2">
     <h2 id="units">Units<a class="anchor" aria-label="anchor" href="#units"></a></h2>
 

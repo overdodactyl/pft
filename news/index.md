@@ -2,6 +2,23 @@
 
 ## pft (development version)
 
+- Documentation:
+  [`pft_spirometry()`](https://overdodactyl.github.io/pft/reference/pft_spirometry.md),
+  [`pft_volumes()`](https://overdodactyl.github.io/pft/reference/pft_volumes.md),
+  [`pft_diffusion()`](https://overdodactyl.github.io/pft/reference/pft_diffusion.md),
+  and
+  [`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md)
+  gain a “Demographic input columns” help section. It lists units
+  (height in centimetres, age in years), accepted and auto-normalised
+  sex / race values, each function’s age range, and the fact that a
+  height in metres gives near-zero reference values without an error.
+  The `sex` / `age` / `height` parameter descriptions now state units
+  directly. Previously this information was only in
+  [`vignette("input-format")`](https://overdodactyl.github.io/pft/articles/input-format.md).
+  That vignette also no longer says
+  [`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md)
+  errors on missing demographics: it skips them with a message.
+
 - [`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md):
   if the sex / age / height columns can’t all be found, a message now
   names the missing columns and the arguments for mapping them.

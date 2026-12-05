@@ -15,8 +15,7 @@ canonical ones.
 
 Three categories of column drive the reference functions:
 
-**Required** – demographics that must be present, or the function
-errors:
+**Required** – demographics needed for reference values:
 
 - `pft_spirometry(year = 2012)` and `pft_interpret(year = 2012)`: `sex`,
   `age`, `height`, `race`.
@@ -27,6 +26,17 @@ errors:
   and
   [`pft_diffusion()`](https://overdodactyl.github.io/pft/reference/pft_diffusion.md):
   `sex`, `age`, `height`.
+
+The reference functions
+([`pft_spirometry()`](https://overdodactyl.github.io/pft/reference/pft_spirometry.md),
+[`pft_volumes()`](https://overdodactyl.github.io/pft/reference/pft_volumes.md),
+[`pft_diffusion()`](https://overdodactyl.github.io/pft/reference/pft_diffusion.md))
+error if a required column is missing.
+[`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md)
+instead skips the reference values, prints a message naming the missing
+columns, and still runs the later stages on the columns that are
+present. The exception is a missing `race` column under `year = 2012`,
+which is an error there too.
 
 **Optional measured** – `<measure>_measured` columns whose presence
 unlocks z-score and percent-predicted outputs for that measure. Missing
@@ -95,10 +105,11 @@ precision you supply; inputs do not need to be rounded to the number of
 decimals shown on a clinical report.
 
 **What is checked.** `pft` checks that the required demographic columns
-are present (and errors if they are not), normalises common sex and race
-spellings with a warning, and computes reference values only within each
-source equation’s age range. Rows outside that range return `NA`
-reference values rather than extrapolated ones:
+are present (see “Required vs. optional columns” above for what happens
+when they are not), normalises common sex and race spellings with a
+warning, and computes reference values only within each source
+equation’s age range. Rows outside that range return `NA` reference
+values rather than extrapolated ones:
 
 | Function | Source equations | Age range (years) |
 |----|----|----|
@@ -109,7 +120,8 @@ reference values rather than extrapolated ones:
 **What is not checked.** `pft` does not perform general physiologic
 plausibility screening or technical quality control of measured values.
 It does not flag implausible heights, negative or out-of-range measured
-values, values entered in the wrong units, or maneuvers that would fail
+values, values entered in the wrong units (e.g. a height in metres,
+which gives near-zero reference values), or maneuvers that would fail
 acceptability review. These checks depend on the source laboratory,
 measurement context, units, demographics, and raw curves, which `pft`
 does not see. **A result without an error does not confirm that an input

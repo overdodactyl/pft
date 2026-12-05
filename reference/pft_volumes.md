@@ -22,10 +22,12 @@ pft_volumes(data, sex = sex, age = age, height = height)
 
 - sex, age, height:
 
-  Column references. By default `pft_volumes()` reads from `sex`, `age`,
+  Column references for sex (`"M"` / `"F"`), age (years), and height
+  (**centimetres**). By default `pft_volumes()` reads from `sex`, `age`,
   and `height`. Override via a bare name (`sex = Sex`), a string
   (`sex = "Sex"`), or an rlang injection (`sex = !!my_var`). The user's
-  original column names are preserved in the output.
+  original column names are preserved in the output. See "Demographic
+  input columns" for accepted values.
 
 ## Value
 
@@ -42,6 +44,32 @@ The original data frame with extra columns appended for each measure:
 - `<measure>_zscore`: LMS z-score `((measured/M)^L - 1) / (L*S)`.
 
 - `<measure>_pctpred`: percent predicted `(measured / pred) * 100`.
+
+## Demographic input columns
+
+Read from the columns named by the `sex`, `age`, and `height` arguments
+(by default the columns with those names). Values must already be in the
+units below. `pft` does not detect or convert units.
+
+- `sex` (character): `"M"` or `"F"`. Case and whitespace variants, and
+  `"male"` / `"man"` / `"boy"` / `"female"` / `"woman"` / `"girl"`, are
+  normalised to `"M"` / `"F"` with a warning. Unrecognised values become
+  `NA`, with a warning.
+
+- `age` (numeric): years; decimals allowed. Reference values are
+  computed for ages 5-80; rows outside that range get `NA`.
+
+- `height` (numeric): **centimetres**.
+
+Rows with `NA` in a demographic column get `NA` reference values. A
+height entered in metres or inches is not caught: it produces near-zero
+or otherwise meaningless reference values with no error. `pft` does not
+screen inputs for physiologic plausibility.
+
+See
+[`vignette("input-format")`](https://overdodactyl.github.io/pft/articles/input-format.md)
+for the full input specification, including units for the
+`<measure>_measured` columns.
 
 ## Applicability (source population)
 

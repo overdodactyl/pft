@@ -96,12 +96,14 @@ to <code>2022</code> (the race-neutral GLI Global equations, Bowerman et al.
 
 
 <dt id="arg-sex-age-height-race">sex, age, height, race<a class="anchor" aria-label="anchor" href="#arg-sex-age-height-race"></a></dt>
-<dd><p>Column references. By default
-<code>pft_spirometry()</code> reads from <code>sex</code>, <code>age</code>, <code>height</code>, and (for GLI
-2012) <code>race</code>. If your data frame names them differently, override
+<dd><p>Column references for sex (<code>"M"</code> / <code>"F"</code>),
+age (years), height (<strong>centimetres</strong>), and (for GLI 2012) race.
+By default <code>pft_spirometry()</code> reads from <code>sex</code>, <code>age</code>, <code>height</code>,
+and <code>race</code>. If your data frame names them differently, override
 via a bare name (<code>sex = Sex</code>), a string (<code>sex = "Sex"</code>), or an
 rlang injection (<code>sex = !!my_var</code>). The user's original column
-names are preserved in the output.</p></dd>
+names are preserved in the output. See "Demographic input
+columns" for accepted values.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -117,6 +119,31 @@ additional columns are emitted:</p></li>
 <li><p><code>&lt;measure&gt;_zscore_&lt;year&gt;</code>:  LMS z-score <code>((measured/M)^L - 1) / (L*S)</code>.</p></li>
 <li><p><code>&lt;measure&gt;_pctpred_&lt;year&gt;</code>: percent predicted <code>(measured / pred) * 100</code>.</p></li>
 </ul></div>
+    <div class="section level2">
+    <h2 id="demographic-input-columns">Demographic input columns<a class="anchor" aria-label="anchor" href="#demographic-input-columns"></a></h2>
+
+
+<p>Read from the columns named by the <code>sex</code>, <code>age</code>, <code>height</code>, and <code>race</code>
+arguments (by default the columns with those names). Values must
+already be in the units below. <code>pft</code> does not detect or convert
+units.</p><ul><li><p><code>sex</code> (character): <code>"M"</code> or <code>"F"</code>. Case and whitespace variants,
+and <code>"male"</code> / <code>"man"</code> / <code>"boy"</code> / <code>"female"</code> / <code>"woman"</code> /
+<code>"girl"</code>, are normalised to <code>"M"</code> / <code>"F"</code> with a warning.
+Unrecognised values become <code>NA</code>, with a warning.</p></li>
+<li><p><code>age</code> (numeric): years; decimals allowed. Reference values are computed for ages 3-95 (3-90 for FEF25-75 and FEF75); rows outside that range get <code>NA</code>.</p></li>
+<li><p><code>height</code> (numeric): <strong>centimetres</strong>.</p></li>
+<li><p><code>race</code> (character): Required when <code>year = 2012</code>; ignored when <code>year = 2022</code>. One of <code>"Caucasian"</code>, <code>"AfrAm"</code>,
+<code>"NEAsia"</code>, <code>"SEAsia"</code>, <code>"Other/mixed"</code>. Case variants and common
+synonyms (e.g. <code>"white"</code>, <code>"black"</code>, <code>"asian"</code>, <code>"other"</code>,
+<code>"mixed"</code>) are normalised with a warning. Unrecognised values
+become <code>NA</code>, with a warning.</p></li>
+</ul><p>Rows with <code>NA</code> in a demographic column get <code>NA</code> reference values.
+A height entered in metres or inches is not caught: it produces
+near-zero or otherwise meaningless reference values with no error.
+<code>pft</code> does not screen inputs for physiologic plausibility.</p>
+<p>See <code><a href="../articles/input-format.html">vignette("input-format")</a></code> for the full input specification,
+including units for the <code>&lt;measure&gt;_measured</code> columns.</p>
+    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Quanjer PH, Stanojevic S, Cole TJ, et al. Multi-ethnic reference values for

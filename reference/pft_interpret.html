@@ -272,12 +272,14 @@ on the same cohort.</p></dd>
 
 
 <dt id="arg-sex-age-height-race">sex, age, height, race<a class="anchor" aria-label="anchor" href="#arg-sex-age-height-race"></a></dt>
-<dd><p>Column references. By default
-<code>pft_interpret()</code> reads from <code>sex</code>, <code>age</code>, <code>height</code>, and (for
-<code>year = 2012</code>) <code>race</code>. Override via a bare name (<code>sex = Sex</code>), a
+<dd><p>Column references for sex (<code>"M"</code> / <code>"F"</code>),
+age (years), height (<strong>centimetres</strong>), and (for <code>year = 2012</code>)
+race. By default <code>pft_interpret()</code> reads from <code>sex</code>, <code>age</code>,
+<code>height</code>, and <code>race</code>. Override via a bare name (<code>sex = Sex</code>), a
 string (<code>sex = "Sex"</code>), or an rlang injection (<code>sex = !!my_var</code>).
-The <code>_measured</code>, <code>_pre</code>, and <code>_post</code> columns are still
-auto-detected by name and not overridable.</p></dd>
+See "Demographic input columns" for accepted values. The
+<code>_measured</code>, <code>_pre</code>, and <code>_post</code> columns are still auto-detected
+by name and not overridable.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -318,6 +320,31 @@ plausibility or technical quality; see <code><a href="../articles/input-format.h
 <p>All outputs trace to a specific equation, table, or figure in
 Stanojevic et al. ERJ 2022 or the underlying GLI reference papers; see
 the <code>@references</code> blocks on the individual functions.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="demographic-input-columns">Demographic input columns<a class="anchor" aria-label="anchor" href="#demographic-input-columns"></a></h2>
+
+
+<p>Read from the columns named by the <code>sex</code>, <code>age</code>, <code>height</code>, and <code>race</code>
+arguments (by default the columns with those names). Values must
+already be in the units below. <code>pft</code> does not detect or convert
+units.</p><ul><li><p><code>sex</code> (character): <code>"M"</code> or <code>"F"</code>. Case and whitespace variants,
+and <code>"male"</code> / <code>"man"</code> / <code>"boy"</code> / <code>"female"</code> / <code>"woman"</code> /
+<code>"girl"</code>, are normalised to <code>"M"</code> / <code>"F"</code> with a warning.
+Unrecognised values become <code>NA</code>, with a warning.</p></li>
+<li><p><code>age</code> (numeric): years; decimals allowed. Reference values are computed for ages 3-95 for spirometry (3-90 for FEF25-75 and FEF75), 5-80 for lung volumes, and 5-90 for diffusion; rows outside a range get <code>NA</code> for that modality.</p></li>
+<li><p><code>height</code> (numeric): <strong>centimetres</strong>.</p></li>
+<li><p><code>race</code> (character): Required when <code>year = 2012</code>; ignored when <code>year = 2022</code>. One of <code>"Caucasian"</code>, <code>"AfrAm"</code>,
+<code>"NEAsia"</code>, <code>"SEAsia"</code>, <code>"Other/mixed"</code>. Case variants and common
+synonyms (e.g. <code>"white"</code>, <code>"black"</code>, <code>"asian"</code>, <code>"other"</code>,
+<code>"mixed"</code>) are normalised with a warning. Unrecognised values
+become <code>NA</code>, with a warning.</p></li>
+</ul><p>Rows with <code>NA</code> in a demographic column get <code>NA</code> reference values.
+A height entered in metres or inches is not caught: it produces
+near-zero or otherwise meaningless reference values with no error.
+<code>pft</code> does not screen inputs for physiologic plausibility.</p>
+<p>See <code><a href="../articles/input-format.html">vignette("input-format")</a></code> for the full input specification,
+including units for the <code>&lt;measure&gt;_measured</code> columns.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
