@@ -2,6 +2,14 @@
 
 ## pft (development version)
 
+- [`?pft_quality`](https://overdodactyl.github.io/pft/reference/pft_quality.md):
+  the paragraph explaining that Table 10 grade `U` is reported as `"F"`
+  was missing from the rendered help page (a line starting with `>=` was
+  parsed as a Markdown block quote and dropped). It now renders.
+
+- `citation("pft")`: the Zenodo software entry now uses the release
+  year (2026) instead of the year in which the citation is generated.
+
 - `citation("pft")` now lists the SoftwareX article (Johnson & Helgeson,
   2026, <doi:10.1016/j.softx.2026.103217>) as the preferred citation,
   followed by the version-specific Zenodo archive entry.
