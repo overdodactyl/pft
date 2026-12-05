@@ -29,7 +29,9 @@ Description: Computes predicted values and lower/upper limits of normal
     interpretive pattern labels (Normal, Non-specific, Obstructed,
     Restricted, Mixed) from spirometry and lung-volume measurements
     following the ERS/ATS 2022 interpretation algorithm,
-    Stanojevic et al. (2022) <doi:10.1183/13993003.01499-2021>.
+    Stanojevic et al. (2022) <doi:10.1183/13993003.01499-2021>. The
+    package is described in Johnson and Helgeson (2026)
+    <doi:10.1016/j.softx.2026.103217>.
 License: MIT + file LICENSE
 URL: https://github.com/overdodactyl/pft
 BugReports: https://github.com/overdodactyl/pft/issues
