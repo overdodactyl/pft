@@ -1,3 +1,9 @@
+# pft (development version)
+
+* `citation("pft")` now lists the SoftwareX article (Johnson & Helgeson,
+  2026, <doi:10.1016/j.softx.2026.103217>) as the preferred citation,
+  followed by the version-specific Zenodo archive entry.
+
 # pft 1.0.5
 
 Patch release addressing user feedback. Computed outputs and public
