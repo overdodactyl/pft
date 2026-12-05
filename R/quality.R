@@ -62,9 +62,9 @@
 #'
 #' Grade **U** ("0 acceptable AND >= 1 usable") from Table 10 is NOT
 #' currently distinguished from F. The API receives only accepted
-#' values, so with zero accepted values it cannot tell 0 acceptable +
-#' >= 1 usable (`U`) apart from 0 acceptable + 0 usable (`F`), and
-#' returns `"F"` unconditionally. Implementing U would require
+#' values, so with zero accepted values it cannot tell "0 acceptable,
+#' at least 1 usable" (`U`) apart from "0 acceptable, 0 usable"
+#' (`F`), and returns `"F"` unconditionally. Implementing U would require
 #' extending the API to take a separate vector of usable-but-not-
 #' acceptable maneuvers.
 #'
