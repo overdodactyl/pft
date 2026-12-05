@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pft</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,8 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="pft-development-version">pft (development version)<a class="anchor" aria-label="anchor" href="#pft-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.5" id="pft-105">pft 1.0.5<a class="anchor" aria-label="anchor" href="#pft-105"></a></h2>
+<p>Patch release addressing user feedback. Computed outputs and public function signatures are unchanged from 1.0.4. The only behaviour change is a new message from <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> when it skips reference values.</p>
 <ul><li><p>Documentation: <code><a href="../reference/pft_spirometry.html">pft_spirometry()</a></code>, <code><a href="../reference/pft_volumes.html">pft_volumes()</a></code>, <code><a href="../reference/pft_diffusion.html">pft_diffusion()</a></code>, and <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> gain a “Demographic input columns” help section. It lists units (height in centimetres, age in years), accepted and auto-normalised sex / race values, each function’s age range, and the fact that a height in metres gives near-zero reference values without an error. The <code>sex</code> / <code>age</code> / <code>height</code> parameter descriptions now state units directly. Previously this information was only in <code><a href="../articles/input-format.html">vignette("input-format")</a></code>. That vignette also no longer says <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> errors on missing demographics: it skips them with a message.</p></li>
 <li><p><code><a href="../reference/pft_interpret.html">pft_interpret()</a></code>: if the sex / age / height columns can’t all be found, a message now names the missing columns and the arguments for mapping them. Previously the reference-value stage was skipped silently, so the input came back with no explanation (<a href="https://github.com/overdodactyl/pft/issues/3" class="external-link">#3</a>). Column names are still not guessed, and the remaining stages still run on whatever columns are present. Mute the message for deliberate partial runs with <code>suppressMessages(..., classes = "pft_message_reference_skipped")</code>.</p></li>
 <li><p><code>print.pft_result()</code>: the “Patient:” header now reads the demographic columns passed to <code><a href="../reference/pft_interpret.html">pft_interpret()</a></code> (e.g. <code>age = ageatvisit</code>, <code>height = "height_cm"</code>) instead of columns literally named <code>age</code>, <code>sex</code>, <code>height</code>, and <code>race</code>. Previously a remapped age was left out of the header, and a remapped height could be replaced by an unrelated <code>height</code> column. Display only: computed values are unchanged.</p></li>
