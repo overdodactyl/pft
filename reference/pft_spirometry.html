@@ -134,9 +134,11 @@ Unrecognised values become <code>NA</code>, with a warning.</p></li>
 <li><p><code>height</code> (numeric): <strong>centimetres</strong>.</p></li>
 <li><p><code>race</code> (character): Required when <code>year = 2012</code>; ignored when <code>year = 2022</code>. One of <code>"Caucasian"</code>, <code>"AfrAm"</code>,
 <code>"NEAsia"</code>, <code>"SEAsia"</code>, <code>"Other/mixed"</code>. Case variants and common
-synonyms (e.g. <code>"white"</code>, <code>"black"</code>, <code>"asian"</code>, <code>"other"</code>,
-<code>"mixed"</code>) are normalised with a warning. Unrecognised values
-become <code>NA</code>, with a warning.</p></li>
+synonyms (e.g. <code>"white"</code>, <code>"black"</code>, <code>"other"</code>, <code>"mixed"</code>) are
+normalised with a warning. A bare <code>"Asian"</code> is not accepted, because
+GLI 2012 has separate North-East and South-East Asian equations: use
+<code>"NEAsia"</code> or <code>"SEAsia"</code>. Unrecognised values become <code>NA</code>, with a
+warning.</p></li>
 </ul><p>Rows with <code>NA</code> in a demographic column get <code>NA</code> reference values.
 A height entered in metres or inches is not caught: it produces
 near-zero or otherwise meaningless reference values with no error.

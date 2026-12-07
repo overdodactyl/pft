@@ -2,6 +2,21 @@
 
 ## pft (development version)
 
+- **Behaviour change:** a bare `"Asian"` race value (any case) is no
+  longer mapped to `"NEAsia"`. GLI 2012 has separate North-East and
+  South-East Asian equations, and pft does not guess which one a caller
+  means. Such rows now get `NA` race, and therefore `NA` GLI 2012
+  reference values, with a warning. Recode them explicitly to `"NEAsia"`
+  or `"SEAsia"`. Only `year = 2012` is affected; GLI Global 2022 ignores
+  race. Explicit spellings such as `"north east asian"` and
+  `"south east asian"` still map.
+
+- Input-normalization warning: corrected sex and race values are now
+  reported with what they became,
+  e.g. `'Other/Mixed'->'Other/mixed' (n=5)`; previously race corrections
+  listed only the original values. The unrecognised-race line also lists
+  the accepted race values.
+
 - [`?pft_quality`](https://overdodactyl.github.io/pft/reference/pft_quality.md):
   the paragraph explaining that Table 10 grade `U` is reported as `"F"`
   was missing from the rendered help page (a line starting with `>=` was

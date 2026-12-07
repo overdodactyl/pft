@@ -206,8 +206,10 @@ be in the units below. `pft` does not detect or convert units.
 - `race` (character): Required when `year = 2012`; ignored when
   `year = 2022`. One of `"Caucasian"`, `"AfrAm"`, `"NEAsia"`,
   `"SEAsia"`, `"Other/mixed"`. Case variants and common synonyms (e.g.
-  `"white"`, `"black"`, `"asian"`, `"other"`, `"mixed"`) are normalised
-  with a warning. Unrecognised values become `NA`, with a warning.
+  `"white"`, `"black"`, `"other"`, `"mixed"`) are normalised with a
+  warning. A bare `"Asian"` is not accepted, because GLI 2012 has
+  separate North-East and South-East Asian equations: use `"NEAsia"` or
+  `"SEAsia"`. Unrecognised values become `NA`, with a warning.
 
 Rows with `NA` in a demographic column get `NA` reference values. A
 height entered in metres or inches is not caught: it produces near-zero

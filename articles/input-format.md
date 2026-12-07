@@ -79,7 +79,7 @@ The canonical types and units are:
 | `sex` | character | `"M"` or `"F"`. Common variants (`"male"`, `"Female"`, `"m"`, …) are auto-normalised with a warning. |
 | `age` | numeric | Years (decimal allowed). |
 | `height` | numeric | Centimetres. |
-| `race` | character | One of `"Caucasian"`, `"AfrAm"`, `"NEAsia"`, `"SEAsia"`, `"Other/mixed"`. Common synonyms are auto-normalised. (GLI 2012 only.) |
+| `race` | character | One of `"Caucasian"`, `"AfrAm"`, `"NEAsia"`, `"SEAsia"`, `"Other/mixed"`. Common synonyms are auto-normalised with a warning. A bare `"Asian"` is not accepted (GLI 2012 has separate North-East and South-East Asian equations): use `"NEAsia"` or `"SEAsia"`. (GLI 2012 only.) |
 | `fev1_measured`, `fvc_measured`, etc. (spirometry) | numeric | Litres for volumes; L/s for flows; dimensionless for FEV1/FVC. |
 | `frc_measured`, `tlc_measured`, … (volumes) | numeric | Litres. `rv_tlc_measured` is dimensionless. |
 | `dlco_measured`, `kco_tr_measured`, `va_measured` (diffusion, `SI.units = FALSE`, the default) | numeric | DLCO in mL/min/mmHg; KCO in mL/min/mmHg/L; VA in L. |
