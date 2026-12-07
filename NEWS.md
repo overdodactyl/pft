@@ -1,8 +1,9 @@
 # pft 1.1.0
 
-Minor release with one behaviour change: a bare `"Asian"` race value is no longer mapped to a GLI 2012
-group, which changes results for affected rows under `year = 2012`.
-All other computed outputs are unchanged from 1.0.5.
+Minor release with one behaviour change: a bare `"Asian"` race value
+is no longer mapped to a GLI 2012 group, which changes results for
+affected rows under `year = 2012`. All other computed outputs are
+unchanged from 1.0.5.
 
 ## Behaviour changes
 
