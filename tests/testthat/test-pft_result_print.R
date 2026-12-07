@@ -202,3 +202,43 @@ test_that("demographic column mapping survives dplyr verbs", {
   expect_match(hdr, "62 yo", fixed = TRUE)
   expect_match(hdr, "162 cm", fixed = TRUE)
 })
+
+
+# Row limit ------------------------------------------------------------------
+
+big <- pft_interpret(data.frame(
+  sex = rep(c("M", "F"), 13), age = 30 + 1:26, height = 170,
+  fev1_measured = 2.8, fvc_measured = 3.6
+))
+n_blocks <- function(out) sum(grepl("^--- Row [0-9]+ ---$", out))
+
+test_that("print shows the first 10 rows by default, with a footer", {
+  out <- capture.output(print(big))
+  expect_equal(n_blocks(out), 10)
+  expect_true(any(grepl("<pft_result> showing 10 of 26 rows", out, fixed = TRUE)))
+  expect_true(any(grepl("with 16 more row(s)", out, fixed = TRUE)))
+  expect_false(any(grepl("--- Row 11 ---", out, fixed = TRUE)))
+})
+
+test_that("print(n = ) controls the row count; n = Inf prints all", {
+  expect_equal(n_blocks(capture.output(print(big, n = 3))), 3)
+  all_out <- capture.output(print(big, n = Inf))
+  expect_equal(n_blocks(all_out), 26)
+  expect_false(any(grepl("more row(s)", all_out, fixed = TRUE)))
+  expect_true(any(all_out == "<pft_result>"))
+})
+
+test_that("no row-limit footer when the result fits", {
+  out <- capture.output(print(cohort_result))
+  expect_false(any(grepl("more row(s)|showing", out)))
+})
+
+test_that("invalid n is rejected", {
+  expect_error(print(big, n = 0),     "`n` must be")
+  expect_error(print(big, n = "all"), "`n` must be")
+  expect_error(print(big, n = c(1, 2)), "`n` must be")
+})
+
+test_that("summary() also respects the row limit", {
+  expect_equal(n_blocks(capture.output(summary(big))), 10)
+})

@@ -1,5 +1,12 @@
 # pft (development version)
 
+* `print.pft_result()` now prints at most the first 10 rows, like a tibble,
+  followed by a note giving the number of remaining rows. Previously it
+  printed every row, which was slow and unreadable for large cohorts.
+  Use `print(x, n = )` to change the limit, or `print(x, n = Inf)` to
+  print all rows. The print method has a new help page,
+  `?print.pft_result`.
+
 * **Behaviour change:** a bare `"Asian"` race value (any case) is no
   longer mapped to `"NEAsia"`. GLI 2012 has separate North-East and
   South-East Asian equations, and pft does not guess which one a caller
