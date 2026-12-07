@@ -1,38 +1,51 @@
-# pft (development version)
+# pft 1.1.0
 
-* `print.pft_result()` now prints at most the first 10 rows, like a tibble,
-  followed by a note giving the number of remaining rows. Previously it
-  printed every row, which was slow and unreadable for large cohorts.
-  Use `print(x, n = )` to change the limit, or `print(x, n = Inf)` to
-  print all rows. The print method has a new help page,
-  `?print.pft_result`.
+Minor release with one behaviour change: a bare `"Asian"` race value
+is no longer mapped to a GLI 2012 group, which changes results for
+affected rows under `year = 2012`. All other computed outputs are
+unchanged from 1.0.5.
 
-* **Behaviour change:** a bare `"Asian"` race value (any case) is no
-  longer mapped to `"NEAsia"`. GLI 2012 has separate North-East and
-  South-East Asian equations, and pft does not guess which one a caller
-  means. Such rows now get `NA` race, and therefore `NA` GLI 2012
-  reference values, with a warning. Recode them explicitly to
-  `"NEAsia"` or `"SEAsia"`. Only `year = 2012` is affected; GLI Global
-  2022 ignores race. Explicit spellings such as `"north east asian"`
-  and `"south east asian"` still map.
+## Behaviour changes
+
+* A bare `"Asian"` race value (any case) is no longer mapped to
+  `"NEAsia"`. GLI 2012 has separate North-East and South-East Asian
+  equations, and pft does not guess which one a caller means. Such
+  rows now get `NA` race, and therefore `NA` GLI 2012 reference values,
+  with a warning. Recode them explicitly to `"NEAsia"` or `"SEAsia"`.
+  Only `year = 2012` is affected; GLI Global 2022 ignores race.
+  Explicit spellings such as `"north east asian"` and
+  `"south east asian"` still map.
+
+## Improvements
+
+* `print.pft_result()` now prints at most the first 10 rows, like a
+  tibble, followed by a note giving the number of remaining rows.
+  Previously it printed every row, which was slow and unreadable for
+  large cohorts. Use `print(x, n = )` to change the limit, or
+  `print(x, n = Inf)` to print all rows. The print method has a new
+  help page, `?print.pft_result`.
 
 * Input-normalization warning: corrected sex and race values are now
-  reported with what they became, e.g. `'Other/Mixed'->'Other/mixed' (n=5)`;
-  previously race corrections listed only the original values. The
-  unrecognised-race line also lists the accepted race values.
+  reported with what they became, e.g.
+  `'Other/Mixed'->'Other/mixed' (n=5)`; previously race corrections
+  listed only the original values. The unrecognised-race line also
+  lists the accepted race values.
+
+## Documentation and citation
+
+* `citation("pft")` now lists the SoftwareX article (Johnson &
+  Helgeson, 2026,
+  [doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217))
+  as the preferred citation, followed by the version-specific Zenodo
+  archive entry. The DESCRIPTION also cites the article.
+
+* `citation("pft")`: the Zenodo software entry now uses the release
+  year instead of the year in which the citation is generated.
 
 * `?pft_quality`: the paragraph explaining that Table 10 grade `U` is
   reported as `"F"` was missing from the rendered help page (a line
   starting with `>=` was parsed as a Markdown block quote and dropped).
   It now renders.
-
-* `citation("pft")`: the Zenodo software entry now uses the release
-  year (2026) instead of the year in which the citation is generated.
-
-* `citation("pft")` now lists the SoftwareX article (Johnson & Helgeson,
-  2026, [doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217))
-  as the preferred citation,
-  followed by the version-specific Zenodo archive entry.
 
 # pft 1.0.5
 
