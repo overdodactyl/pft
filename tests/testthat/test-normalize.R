@@ -153,3 +153,46 @@ test_that("resolve_column_name errors when expression resolves to nothing", {
     "could not resolve a column reference"
   )
 })
+
+
+## --- Ambiguous "Asian" and correction reporting --------------------------
+
+test_that("bare 'Asian' is not mapped to a GLI 2012 group", {
+  out <- normalize_race_vec(c("Asian", "asian", " ASIAN "))
+  expect_true(all(is.na(out$values)))
+  expect_equal(out$dropped, c("Asian", "asian", " ASIAN "))
+})
+
+test_that("explicit NE / SE Asian spellings still map", {
+  out <- normalize_race_vec(c("North East Asian", "southeastasian", "neasia"))
+  expect_equal(out$values, c("NEAsia", "SEAsia", "NEAsia"))
+})
+
+test_that("normalisers report what each corrected value became", {
+  r <- normalize_race_vec(c("Other/Mixed", "white", "Caucasian"))
+  expect_equal(r$corrected,    c("Other/Mixed", "white"))
+  expect_equal(r$corrected_to, c("Other/mixed", "Caucasian"))
+  s <- normalize_sex_vec(c("male", "Female", "M"))
+  expect_equal(s$corrected,    c("male", "Female"))
+  expect_equal(s$corrected_to, c("M", "F"))
+})
+
+test_that("warning shows the from->to mapping and accepted race values", {
+  d <- data.frame(sex = "M", age = 50, height = 170,
+                  race = c(rep("Other/Mixed", 5), rep("Asian", 4)))
+  msg <- tryCatch(pft_normalize_inputs(d, requires_race = TRUE),
+                  warning = conditionMessage)
+  expect_match(msg, "'Other/Mixed'->'Other/mixed' (n=5)", fixed = TRUE)
+  expect_match(msg, "unrecognised race ('Asian' (n=4)) -> set NA",
+               fixed = TRUE)
+  expect_match(msg, "accepted race values: 'AfrAm', 'NEAsia', 'SEAsia'",
+               fixed = TRUE)
+  expect_false(grepl("NEAsia' (n=", msg, fixed = TRUE))
+})
+
+test_that("sex mapping in the warning includes counts", {
+  d <- data.frame(sex = c("male", "male", "woman"), age = 50, height = 170)
+  msg <- tryCatch(pft_normalize_inputs(d, requires_race = FALSE),
+                  warning = conditionMessage)
+  expect_match(msg, "'male'->'M' (n=2), 'woman'->'F' (n=1)", fixed = TRUE)
+})
