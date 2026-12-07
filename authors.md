@@ -14,7 +14,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/overdodactyl/pft/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/overdodactyl/pft/blob/v1.1.0/inst/CITATION)
 
 Johnson P, Helgeson S (2026). “pft: An R package for reference values
 and interpretation of pulmonary function tests.” *SoftwareX*, **36**,
