@@ -71,6 +71,12 @@ visualisation.
 
 - [`pft_interpret()`](https://overdodactyl.github.io/pft/reference/pft_interpret.md)
   : One-call ATS/ERS PFT interpretation workflow
+
+- [`print(`*`<pft_result>`*`)`](https://overdodactyl.github.io/pft/reference/print.pft_result.md)
+  :
+
+  Print a `pft_result`
+
 - [`pft_plot()`](https://overdodactyl.github.io/pft/reference/pft_plot.md)
   : Clinical visualisation for a single PFT result
 
