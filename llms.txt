@@ -270,8 +270,8 @@ To cite `pft` in publications, please use the SoftwareX article:
   [doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217)
 
 To cite a specific version of the software, use its Zenodo DOI. The
-tagged v1.0.5 source release is archived on Zenodo at
-[doi:10.5281/zenodo.24850685](https://doi.org/10.5281/zenodo.24850685).
+tagged v1.1.0 source release is archived on Zenodo at
+[doi:10.5281/zenodo.24944446](https://doi.org/10.5281/zenodo.24944446).
 The Zenodo concept DOI
 [10.5281/zenodo.21196107](https://doi.org/10.5281/zenodo.21196107) is
 version-agnostic and always resolves to the latest archived release. Use
