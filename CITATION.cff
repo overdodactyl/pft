@@ -20,10 +20,9 @@ authors:
     role: [ctb]
 repository-code: "https://github.com/overdodactyl/pft"
 url: "https://overdodactyl.github.io/pft/"
-# Zenodo concept DOI (version-agnostic; resolves to the latest archived
-# release). Replace with the v1.1.0 version-specific DOI once Zenodo has
-# archived the v1.1.0 release.
-doi: "10.5281/zenodo.21196107"
+# Version-specific DOI for v1.1.0. The Zenodo concept DOI
+# (10.5281/zenodo.21196107) resolves to the latest archived version.
+doi: "10.5281/zenodo.24944446"
 license: MIT
 version: "1.1.0"
 keywords:

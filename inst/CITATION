@@ -30,10 +30,9 @@ bibentry(
   note    = sprintf(paste0("R package version %s (Zenodo concept DOI: ",
                            "10.5281/zenodo.21196107)"), meta$Version),
   url     = "https://CRAN.R-project.org/package=pft",
-  # Zenodo concept DOI (version-agnostic). Replace with the v1.1.0
-  # version-specific DOI (and bump `year` if needed) once Zenodo has
-  # archived the v1.1.0 release.
-  doi     = "10.5281/zenodo.21196107",
+  # Version-specific DOI for v1.1.0; bump (with `year`) when a new
+  # release is published on Zenodo.
+  doi     = "10.5281/zenodo.24944446",
   header  = "A specific software version (Zenodo archive):"
 )
 
