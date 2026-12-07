@@ -27,8 +27,33 @@ pft_demog_cols <- function(x) {
   cols
 }
 
+#' Print a `pft_result`
+#'
+#' Prints each patient row of a [pft_interpret()] result as a compact
+#' clinical-style block: demographics, a per-measure table (predicted,
+#' measured, z-score, severity), and the interpretation (pattern,
+#' PRISm, bronchodilator response). Like a tibble, only the first `n`
+#' rows are printed, so printing a large cohort is quick.
+#'
+#' @param x A `pft_result`, as returned by [pft_interpret()].
+#' @param n Maximum number of rows to print. Defaults to 10. Use
+#'   `n = Inf` to print every row.
+#' @param ... Passed on to the default tibble print method when `x` no
+#'   longer has any reference-value columns.
+#'
+#' @return `x`, invisibly.
+#'
+#' @examples
+#' cohort <- data.frame(
+#'   sex = rep(c("M", "F"), 10), age = 40 + 1:20, height = 170,
+#'   fev1_measured = 2.8, fvc_measured = 3.6
+#' )
+#' res <- pft_interpret(cohort)
+#' res                 # first 10 rows
+#' print(res, n = 2)   # first 2 rows
+#'
 #' @export
-print.pft_result <- function(x, ...) {
+print.pft_result <- function(x, n = 10, ...) {
   # The clinical-report format is keyed off `<measure>_pred` columns
   # (print_pft_row() iterates over the measure list and only emits a
   # row when the corresponding `_pred` column is present). If no
@@ -40,15 +65,31 @@ print.pft_result <- function(x, ...) {
   if (!has_pred_cols) {
     return(NextMethod())
   }
+  if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 1) {
+    stop("`n` must be a single number >= 1 (use `n = Inf` for all rows).",
+         call. = FALSE)
+  }
   if (nrow(x) == 0) {
     cat("<pft_result> (empty)\n")
     return(invisible(x))
   }
-  cat("<pft_result>\n")
+  n_rows <- nrow(x)
+  n_show <- min(n_rows, floor(n))
+  fmt    <- function(k) format(k, big.mark = ",", scientific = FALSE)
+  if (n_show < n_rows) {
+    cat("<pft_result> showing ", fmt(n_show), " of ", fmt(n_rows),
+        " rows\n", sep = "")
+  } else {
+    cat("<pft_result>\n")
+  }
   demog_cols <- pft_demog_cols(x)
-  for (i in seq_len(nrow(x))) {
-    if (nrow(x) > 1) cat("\n--- Row", i, "---\n")
+  for (i in seq_len(n_show)) {
+    if (n_rows > 1) cat("\n--- Row", i, "---\n")
     print_pft_row(x[i, , drop = FALSE], demog_cols)
+  }
+  if (n_show < n_rows) {
+    cat("\n# ... with ", fmt(n_rows - n_show), " more row(s). ",
+        "Use `print(x, n = Inf)` to print all rows.\n", sep = "")
   }
   cat("\nUse `as_tibble(x)` or `as.data.frame(x)` for the full output (",
       ncol(x), " columns).\n", sep = "")

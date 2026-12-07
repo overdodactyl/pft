@@ -68,6 +68,7 @@ reference:
       clinical-style visualisation.
     contents:
       - pft_interpret
+      - print.pft_result
       - pft_plot
 
   - title: Tidiers
