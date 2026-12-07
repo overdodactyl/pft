@@ -1,6 +1,24 @@
 # Changelog
 
-## pft (development version)
+## pft 1.1.0
+
+Minor release with one behaviour change: a bare `"Asian"` race value is
+no longer mapped to a GLI 2012 group, which changes results for affected
+rows under `year = 2012`. All other computed outputs are unchanged from
+1.0.5.
+
+### Behaviour changes
+
+- A bare `"Asian"` race value (any case) is no longer mapped to
+  `"NEAsia"`. GLI 2012 has separate North-East and South-East Asian
+  equations, and pft does not guess which one a caller means. Such rows
+  now get `NA` race, and therefore `NA` GLI 2012 reference values, with
+  a warning. Recode them explicitly to `"NEAsia"` or `"SEAsia"`. Only
+  `year = 2012` is affected; GLI Global 2022 ignores race. Explicit
+  spellings such as `"north east asian"` and `"south east asian"` still
+  map.
+
+### Improvements
 
 - [`print.pft_result()`](https://overdodactyl.github.io/pft/reference/print.pft_result.md)
   now prints at most the first 10 rows, like a tibble, followed by a
@@ -10,34 +28,27 @@
   all rows. The print method has a new help page,
   [`?print.pft_result`](https://overdodactyl.github.io/pft/reference/print.pft_result.md).
 
-- **Behaviour change:** a bare `"Asian"` race value (any case) is no
-  longer mapped to `"NEAsia"`. GLI 2012 has separate North-East and
-  South-East Asian equations, and pft does not guess which one a caller
-  means. Such rows now get `NA` race, and therefore `NA` GLI 2012
-  reference values, with a warning. Recode them explicitly to `"NEAsia"`
-  or `"SEAsia"`. Only `year = 2012` is affected; GLI Global 2022 ignores
-  race. Explicit spellings such as `"north east asian"` and
-  `"south east asian"` still map.
-
 - Input-normalization warning: corrected sex and race values are now
-  reported with what they became,
-  e.g. `'Other/Mixed'->'Other/mixed' (n=5)`; previously race corrections
+  reported with what they became, e.g.
+  `'Other/Mixed'->'Other/mixed' (n=5)`; previously race corrections
   listed only the original values. The unrecognised-race line also lists
   the accepted race values.
 
-- [`?pft_quality`](https://overdodactyl.github.io/pft/reference/pft_quality.md):
-  the paragraph explaining that Table 10 grade `U` is reported as `"F"`
-  was missing from the rendered help page (a line starting with `>=` was
-  parsed as a Markdown block quote and dropped). It now renders.
-
-- `citation("pft")`: the Zenodo software entry now uses the release
-  year (2026) instead of the year in which the citation is generated.
+### Documentation and citation
 
 - `citation("pft")` now lists the SoftwareX article (Johnson & Helgeson,
   2026,
   [doi:10.1016/j.softx.2026.103217](https://doi.org/10.1016/j.softx.2026.103217))
   as the preferred citation, followed by the version-specific Zenodo
-  archive entry.
+  archive entry. The DESCRIPTION also cites the article.
+
+- `citation("pft")`: the Zenodo software entry now uses the release year
+  instead of the year in which the citation is generated.
+
+- [`?pft_quality`](https://overdodactyl.github.io/pft/reference/pft_quality.md):
+  the paragraph explaining that Table 10 grade `U` is reported as `"F"`
+  was missing from the rendered help page (a line starting with `>=` was
+  parsed as a Markdown block quote and dropped). It now renders.
 
 ## pft 1.0.5
 

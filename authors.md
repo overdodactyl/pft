@@ -33,17 +33,17 @@ and interpretation of pulmonary function tests.” *SoftwareX*, **36**,
 
 Johnson P, Helgeson S (2026). *pft: Reference Values and Interpretation
 for Pulmonary Function Tests*.
-[doi:10.5281/zenodo.24850685](https://doi.org/10.5281/zenodo.24850685).
-R package version 1.0.5 (Zenodo concept DOI: 10.5281/zenodo.21196107),
+[doi:10.5281/zenodo.21196107](https://doi.org/10.5281/zenodo.21196107).
+R package version 1.1.0 (Zenodo concept DOI: 10.5281/zenodo.21196107),
 <https://CRAN.R-project.org/package=pft>.
 
     @Manual{,
       title = {pft: Reference Values and Interpretation for Pulmonary Function Tests},
       author = {Pat Johnson and Scott Helgeson},
       year = {2026},
-      note = {R package version 1.0.5 (Zenodo concept DOI: 10.5281/zenodo.21196107)},
+      note = {R package version 1.1.0 (Zenodo concept DOI: 10.5281/zenodo.21196107)},
       url = {https://CRAN.R-project.org/package=pft},
-      doi = {10.5281/zenodo.24850685},
+      doi = {10.5281/zenodo.21196107},
     }
 
 Quanjer P, Stanojevic S, Cole T, et al. (2012). “Multi-ethnic reference
