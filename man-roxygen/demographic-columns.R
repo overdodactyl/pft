@@ -9,7 +9,7 @@
 #'   `"girl"`, are normalised to `"M"` / `"F"` with a warning.
 #'   Unrecognised values become `NA`, with a warning.
 #' - `age` (numeric): years; decimals allowed. <%= age_range %>
-#' - `height` (numeric): **centimetres**.<%= if (race != "none") paste0("\n#' - `race` (character): ", race, " One of `\"Caucasian\"`, `\"AfrAm\"`,\n#'   `\"NEAsia\"`, `\"SEAsia\"`, `\"Other/mixed\"`. Case variants and common\n#'   synonyms (e.g. `\"white\"`, `\"black\"`, `\"asian\"`, `\"other\"`,\n#'   `\"mixed\"`) are normalised with a warning. Unrecognised values\n#'   become `NA`, with a warning.") else "" %>
+#' - `height` (numeric): **centimetres**.<%= if (race != "none") paste0("\n#' - `race` (character): ", race, " One of `\"Caucasian\"`, `\"AfrAm\"`,\n#'   `\"NEAsia\"`, `\"SEAsia\"`, `\"Other/mixed\"`. Case variants and common\n#'   synonyms (e.g. `\"white\"`, `\"black\"`, `\"other\"`, `\"mixed\"`) are\n#'   normalised with a warning. A bare `\"Asian\"` is not accepted, because\n#'   GLI 2012 has separate North-East and South-East Asian equations: use\n#'   `\"NEAsia\"` or `\"SEAsia\"`. Unrecognised values become `NA`, with a\n#'   warning.") else "" %>
 #'
 #' Rows with `NA` in a demographic column get `NA` reference values.
 #' A height entered in metres or inches is not caught: it produces

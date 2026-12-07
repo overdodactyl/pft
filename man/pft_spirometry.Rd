@@ -77,9 +77,11 @@ Unrecognised values become \code{NA}, with a warning.
 \item \code{height} (numeric): \strong{centimetres}.
 \item \code{race} (character): Required when \code{year = 2012}; ignored when \code{year = 2022}. One of \code{"Caucasian"}, \code{"AfrAm"},
 \code{"NEAsia"}, \code{"SEAsia"}, \code{"Other/mixed"}. Case variants and common
-synonyms (e.g. \code{"white"}, \code{"black"}, \code{"asian"}, \code{"other"},
-\code{"mixed"}) are normalised with a warning. Unrecognised values
-become \code{NA}, with a warning.
+synonyms (e.g. \code{"white"}, \code{"black"}, \code{"other"}, \code{"mixed"}) are
+normalised with a warning. A bare \code{"Asian"} is not accepted, because
+GLI 2012 has separate North-East and South-East Asian equations: use
+\code{"NEAsia"} or \code{"SEAsia"}. Unrecognised values become \code{NA}, with a
+warning.
 }
 
 Rows with \code{NA} in a demographic column get \code{NA} reference values.

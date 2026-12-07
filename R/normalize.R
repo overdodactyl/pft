@@ -26,7 +26,9 @@ RACE_SYNONYMS <- c(
   "black"              = "AfrAm",
   "africanamerican"    = "AfrAm",
   "african american"   = "AfrAm",
-  "asian"              = "NEAsia",  # ambiguous; closest single bucket
+  # Bare "asian" is deliberately absent: GLI 2012 has separate NE and SE
+  # Asian equations, and pft does not guess which one a caller means.
+  # Unmapped values become NA with a warning.
   "northeastasian"     = "NEAsia",
   "north east asian"   = "NEAsia",
   "southeastasian"     = "SEAsia",
@@ -40,6 +42,7 @@ RACE_SYNONYMS <- c(
 #   $values:    canonical vector ("M" / "F" / NA_character_)
 #   $corrected: character vector of original values that were normalised
 #               (e.g. "male", "Female"); for the user warning
+#   $corrected_to: the canonical value each $corrected entry became
 #   $dropped:   character vector of original values that didn't match
 #               and got NA'd
 normalize_sex_vec <- function(x) {
@@ -62,9 +65,10 @@ normalize_sex_vec <- function(x) {
   is_dropped <- not_na & !is_canonical & !is_male_alt & !is_female_alt
 
   list(
-    values    = out,
-    corrected = raw[is_male_alt | is_female_alt],
-    dropped   = raw[is_dropped]
+    values       = out,
+    corrected    = raw[is_male_alt | is_female_alt],
+    corrected_to = out[is_male_alt | is_female_alt],
+    dropped      = raw[is_dropped]
   )
 }
 
@@ -95,10 +99,23 @@ normalize_race_vec <- function(x, levels = GLI_2012_RACE_LEVELS) {
   is_dropped <- not_na & !is_canonical & !is_case_match & !is_synonym
 
   list(
-    values    = out,
-    corrected = raw[is_case_match | is_synonym],
-    dropped   = raw[is_dropped]
+    values       = out,
+    corrected    = raw[is_case_match | is_synonym],
+    corrected_to = out[is_case_match | is_synonym],
+    dropped      = raw[is_dropped]
   )
+}
+
+# Format "'from'->'to' (n=k)" for each distinct correction, most frequent
+# first, so the warning says what every normalised value became.
+format_corrections <- function(from, to) {
+  key    <- paste(from, to, sep = "\r")
+  counts <- sort(table(key), decreasing = TRUE)
+  parts  <- strsplit(names(counts), "\r", fixed = TRUE)
+  paste(vapply(seq_along(parts), function(i) {
+    sprintf("'%s'->'%s' (n=%d)", parts[[i]][1], parts[[i]][2],
+            as.integer(counts[[i]]))
+  }, character(1)), collapse = ", ")
 }
 
 # Emit a single, consolidated warning summarising what was normalised
@@ -107,14 +124,10 @@ emit_normalization_warning <- function(sex_issues, race_issues = NULL) {
   msgs <- character(0)
 
   if (length(sex_issues$corrected) > 0) {
-    counts <- sort(table(sex_issues$corrected), decreasing = TRUE)
-    msgs <- c(msgs, sprintf("  - normalised %d sex value(s) (%s)",
+    msgs <- c(msgs, sprintf("  - normalised %d sex value(s): %s",
                             length(sex_issues$corrected),
-                            paste(sprintf("'%s'->'%s'",
-                                          names(counts),
-                                          ifelse(toupper(trimws(names(counts))) %in%
-                                                   c("M","MALE","MAN","BOY"), "M", "F")),
-                                  collapse = ", ")))
+                            format_corrections(sex_issues$corrected,
+                                               sex_issues$corrected_to)))
   }
   if (length(sex_issues$dropped) > 0) {
     counts <- sort(table(sex_issues$dropped), decreasing = TRUE)
@@ -125,19 +138,19 @@ emit_normalization_warning <- function(sex_issues, race_issues = NULL) {
   }
   if (!is.null(race_issues)) {
     if (length(race_issues$corrected) > 0) {
-      counts <- sort(table(race_issues$corrected), decreasing = TRUE)
-      msgs <- c(msgs, sprintf("  - normalised %d race value(s) (%s)",
+      msgs <- c(msgs, sprintf("  - normalised %d race value(s): %s",
                               length(race_issues$corrected),
-                              paste(sprintf("'%s' (n=%d)",
-                                            names(counts),
-                                            as.integer(counts)),
-                                    collapse = ", ")))
+                              format_corrections(race_issues$corrected,
+                                                 race_issues$corrected_to)))
     }
     if (length(race_issues$dropped) > 0) {
       counts <- sort(table(race_issues$dropped), decreasing = TRUE)
-      msgs <- c(msgs, sprintf("  - %d row(s) had unrecognised race (%s) -> set NA",
+      msgs <- c(msgs, sprintf(paste0("  - %d row(s) had unrecognised race (%s) -> set NA",
+                                     "\n    accepted race values: %s"),
                               length(race_issues$dropped),
                               paste(sprintf("'%s' (n=%d)", names(counts), as.integer(counts)),
+                                    collapse = ", "),
+                              paste(sprintf("'%s'", GLI_2012_RACE_LEVELS),
                                     collapse = ", ")))
     }
   }
