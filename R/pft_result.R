@@ -258,21 +258,27 @@ plot.pft_result <- function(x, ...) pft_plot(x)
 #' diffusion (GLI 2017) outputs are unsuffixed and produce `year = NA`
 #' until a competing standard ships and the same suffixing convention
 #' is adopted there. Columns whose suffix does not match a recognised
-#' statistic are ignored, so id / demographic columns are dropped (use
-#' the `.patient` integer to join back).
+#' statistic are ignored, so other input columns are dropped unless
+#' named in `id`.
 #'
 #' @param x A data frame; typically a `pft_result` but any data frame
 #'   with `<measure>_pred[_<year>]` columns works. Named `x` (rather
 #'   than `data`) to match the S3 first-argument convention shared with
 #'   `print.pft_result`, `plot.pft_result`, and the other `pft_result`
 #'   methods.
+#' @param id Optional column(s) of `x` to carry into the output, such
+#'   as a patient or visit identifier. Accepts a bare name
+#'   (`id = mrn`), a string (`id = "mrn"`), several columns
+#'   (`id = c(mrn, visit_date)`), or an injected character vector
+#'   (`id = !!id_cols`). The columns are placed first, with their
+#'   values and types unchanged.
 #' @param ... Currently unused; reserved for forward compatibility.
 #'
 #' @return A tibble with columns `.patient` (integer row position),
 #'   `measure`, `year` (character; `NA` for non-suffixed outputs),
 #'   `pred`, `lln`, `uln`, `measured`, `zscore`, `pctpred`, and
-#'   `severity`. Missing statistics fill with `NA` of the appropriate
-#'   type.
+#'   `severity`, preceded by any `id` columns. Missing statistics fill
+#'   with `NA` of the appropriate type.
 #'
 #' @seealso [pft_interpret()]
 #'   to produce the wide-form input.
@@ -286,13 +292,42 @@ plot.pft_result <- function(x, ...) pft_plot(x)
 #' result <- pft_interpret(patient)
 #' pft_long(result)
 #'
+#' # Carry identifier columns through
+#' patient$mrn   <- c("A001", "A002")
+#' patient$visit <- as.Date(c("2026-01-05", "2026-02-10"))
+#' result <- pft_interpret(patient)
+#' pft_long(result, id = mrn)
+#' pft_long(result, id = c(mrn, visit))
+#'
 #' @export
-pft_long <- function(x, ...) {
+pft_long <- function(x, id = NULL, ...) {
   if (!is.data.frame(x)) {
     stop("`x` must be a data frame.", call. = FALSE)
   }
 
+  id_cols <- resolve_column_names(rlang::enquo(id), "id")
+  missing_id <- setdiff(id_cols, colnames(x))
+  if (length(missing_id) > 0) {
+    stop(sprintf(
+      "pft_long(): `id` column(s) not found in `x`: %s.",
+      paste0("'", missing_id, "'", collapse = ", ")
+    ), call. = FALSE)
+  }
+  out_cols <- c(".patient", "measure", "year", "pred", "lln", "uln",
+                "measured", "zscore", "pctpred", "severity")
+  clash <- intersect(id_cols, out_cols)
+  if (length(clash) > 0) {
+    stop(sprintf(
+      "pft_long(): `id` column(s) clash with output column names: %s.",
+      paste0("'", clash, "'", collapse = ", ")
+    ), call. = FALSE)
+  }
+  # Plain list of the id columns, so pft_result / tibble subsetting
+  # methods don't get involved and the original types are kept.
+  id_vals <- as.list(x)[id_cols]
+
   empty <- tibble::tibble(
+    !!!lapply(id_vals, function(v) v[0]),
     .patient = integer(),
     measure  = character(),
     year     = character(),
@@ -334,6 +369,7 @@ pft_long <- function(x, ...) {
     severity_vals <- as.character(col_or_na(paste0(meas, "_severity", suf), "character"))
 
     tibble::tibble(
+      !!!id_vals,
       .patient = seq_len(nrow(x)),
       measure  = meas,
       year     = yr,

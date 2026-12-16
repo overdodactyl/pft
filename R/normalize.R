@@ -193,6 +193,30 @@ resolve_column_name <- function(quosure, default) {
   ), call. = FALSE)
 }
 
+# Resolve a reference to zero or more columns: NULL, a bare name, a
+# string, `c(...)` of bare names / strings, or an injected character
+# vector (`!!cols`). Returns a character vector of unique names. Used
+# for arguments such as pft_long(id = ) that may name several columns.
+resolve_column_names <- function(quosure, arg) {
+  if (rlang::quo_is_null(quosure)) return(character())
+  expr <- rlang::quo_get_expr(quosure)
+  env  <- rlang::quo_get_env(quosure)
+
+  if (rlang::is_call(expr, "c")) {
+    parts <- lapply(rlang::call_args(expr), function(e) {
+      resolve_column_names(rlang::new_quosure(e, env), arg)
+    })
+    return(unique(unlist(parts, use.names = FALSE)))
+  }
+  if (rlang::is_symbol(expr)) return(rlang::as_name(expr))
+  if (is.character(expr) && !anyNA(expr)) return(unique(expr))
+
+  stop(sprintf(
+    "pft: could not resolve column reference(s) for `%s`. Pass a bare column name (%s = mrn), a string (%s = \"mrn\"), several columns (%s = c(mrn, visit_date)), or inject a character vector (%s = !!cols).",
+    arg, arg, arg, arg, arg
+  ), call. = FALSE)
+}
+
 # Return the caller's quosure if it carries a real reference, else build
 # a quosure from a default column name string. Used by functions whose
 # defaults depend on a runtime argument (e.g. a year suffix): give the
