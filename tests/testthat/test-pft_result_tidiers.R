@@ -92,3 +92,64 @@ test_that("broom::tidy dispatches to pft_long", {
   skip_if_not_installed("broom")
   expect_identical(broom::tidy(result), pft_long(result))
 })
+
+
+# pft_long(id = ) -----------------------------------------------------------
+
+id_cohort <- cohort
+id_cohort$mrn   <- c("A1", "A2", "A3")
+id_cohort$visit <- as.Date(c("2026-01-05", "2026-02-10", "2026-03-15"))
+id_result <- pft_interpret(id_cohort)
+
+test_that("pft_long carries a bare-name id column, first, matched to rows", {
+  long <- pft_long(id_result, id = mrn)
+  expect_identical(colnames(long)[1:2], c("mrn", ".patient"))
+  expect_identical(long$mrn, id_cohort$mrn[long$.patient])
+})
+
+test_that("pft_long id accepts strings, c() of names, and injected vectors", {
+  ref  <- pft_long(id_result, id = c(mrn, visit))
+  expect_identical(colnames(ref)[1:3], c("mrn", "visit", ".patient"))
+  expect_identical(pft_long(id_result, id = c("mrn", "visit")), ref)
+  expect_identical(pft_long(id_result, id = c(mrn, "visit")), ref)
+  cols <- c("mrn", "visit")
+  expect_identical(pft_long(id_result, id = !!cols), ref)
+  expect_identical(pft_long(id_result, id = "mrn"),
+                   pft_long(id_result, id = mrn))
+})
+
+test_that("pft_long id keeps column types", {
+  long <- pft_long(id_result, id = visit)
+  expect_s3_class(long$visit, "Date")
+  expect_identical(long$visit, id_cohort$visit[long$.patient])
+})
+
+test_that("pft_long without id is unchanged", {
+  expect_identical(colnames(pft_long(id_result)), colnames(pft_long(result)))
+  expect_false("mrn" %in% colnames(pft_long(id_result)))
+})
+
+test_that("pft_long errors on a missing or clashing id column", {
+  expect_error(pft_long(id_result, id = c(mrn, nope)),
+               "`id` column\\(s\\) not found in `x`: 'nope'")
+  clash <- id_result
+  clash$measure <- "x"
+  expect_error(pft_long(clash, id = measure), "clash with output column")
+  expect_error(pft_long(id_result, id = 1), "could not resolve")
+})
+
+test_that("pft_long id columns appear on empty output", {
+  long <- pft_long(id_result[0, ], id = c(mrn, visit))
+  expect_identical(nrow(long), 0L)
+  expect_identical(colnames(long)[1:2], c("mrn", "visit"))
+  expect_s3_class(long$visit, "Date")
+  no_pred <- pft_long(data.frame(mrn = "A1", x = 1), id = mrn)
+  expect_identical(colnames(no_pred)[1], "mrn")
+  expect_identical(nrow(no_pred), 0L)
+})
+
+test_that("broom::tidy passes id through to pft_long", {
+  skip_if_not_installed("broom")
+  expect_identical(broom::tidy(id_result, id = mrn),
+                   pft_long(id_result, id = mrn))
+})

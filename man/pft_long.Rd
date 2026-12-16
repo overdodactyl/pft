@@ -4,7 +4,7 @@
 \alias{pft_long}
 \title{Pivot a \code{pft_result} to long form}
 \usage{
-pft_long(x, ...)
+pft_long(x, id = NULL, ...)
 }
 \arguments{
 \item{x}{A data frame; typically a \code{pft_result} but any data frame
@@ -13,14 +13,21 @@ than \code{data}) to match the S3 first-argument convention shared with
 \code{print.pft_result}, \code{plot.pft_result}, and the other \code{pft_result}
 methods.}
 
+\item{id}{Optional column(s) of \code{x} to carry into the output, such
+as a patient or visit identifier. Accepts a bare name
+(\code{id = mrn}), a string (\code{id = "mrn"}), several columns
+(\code{id = c(mrn, visit_date)}), or an injected character vector
+(\code{id = !!id_cols}). The columns are placed first, with their
+values and types unchanged.}
+
 \item{...}{Currently unused; reserved for forward compatibility.}
 }
 \value{
 A tibble with columns \code{.patient} (integer row position),
 \code{measure}, \code{year} (character; \code{NA} for non-suffixed outputs),
 \code{pred}, \code{lln}, \code{uln}, \code{measured}, \code{zscore}, \code{pctpred}, and
-\code{severity}. Missing statistics fill with \code{NA} of the appropriate
-type.
+\code{severity}, preceded by any \code{id} columns. Missing statistics fill
+with \code{NA} of the appropriate type.
 }
 \description{
 Reshapes a wide \code{\link[=pft_interpret]{pft_interpret()}} / \code{\link[=pft_spirometry]{pft_spirometry()}} / \code{\link[=pft_volumes]{pft_volumes()}} /
@@ -39,8 +46,8 @@ and produce a populated \code{year}; lung-volume (Hall 2021) and
 diffusion (GLI 2017) outputs are unsuffixed and produce \code{year = NA}
 until a competing standard ships and the same suffixing convention
 is adopted there. Columns whose suffix does not match a recognised
-statistic are ignored, so id / demographic columns are dropped (use
-the \code{.patient} integer to join back).
+statistic are ignored, so other input columns are dropped unless
+named in \code{id}.
 }
 \examples{
 patient <- data.frame(
@@ -50,6 +57,13 @@ patient <- data.frame(
 )
 result <- pft_interpret(patient)
 pft_long(result)
+
+# Carry identifier columns through
+patient$mrn   <- c("A001", "A002")
+patient$visit <- as.Date(c("2026-01-05", "2026-02-10"))
+result <- pft_interpret(patient)
+pft_long(result, id = mrn)
+pft_long(result, id = c(mrn, visit))
 
 }
 \seealso{
