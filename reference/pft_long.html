@@ -70,7 +70,7 @@ workflows.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pft_long</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pft_long</span><span class="op">(</span><span class="va">x</span>, id <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -85,6 +85,15 @@ than <code>data</code>) to match the S3 first-argument convention shared with
 methods.</p></dd>
 
 
+<dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
+<dd><p>Optional column(s) of <code>x</code> to carry into the output, such
+as a patient or visit identifier. Accepts a bare name
+(<code>id = mrn</code>), a string (<code>id = "mrn"</code>), several columns
+(<code>id = c(mrn, visit_date)</code>), or an injected character vector
+(<code>id = !!id_cols</code>). The columns are placed first, with their
+values and types unchanged.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Currently unused; reserved for forward compatibility.</p></dd>
 
@@ -94,8 +103,8 @@ methods.</p></dd>
     <p>A tibble with columns <code>.patient</code> (integer row position),
 <code>measure</code>, <code>year</code> (character; <code>NA</code> for non-suffixed outputs),
 <code>pred</code>, <code>lln</code>, <code>uln</code>, <code>measured</code>, <code>zscore</code>, <code>pctpred</code>, and
-<code>severity</code>. Missing statistics fill with <code>NA</code> of the appropriate
-type.</p>
+<code>severity</code>, preceded by any <code>id</code> columns. Missing statistics fill
+with <code>NA</code> of the appropriate type.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -107,8 +116,8 @@ and produce a populated <code>year</code>; lung-volume (Hall 2021) and
 diffusion (GLI 2017) outputs are unsuffixed and produce <code>year = NA</code>
 until a competing standard ships and the same suffixing convention
 is adopted there. Columns whose suffix does not match a recognised
-statistic are ignored, so id / demographic columns are dropped (use
-the <code>.patient</code> integer to join back).</p>
+statistic are ignored, so other input columns are dropped unless
+named in <code>id</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -139,6 +148,43 @@ to produce the wide-form input.</p></div>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>        1 tlc     <span style="color: #BB0000;">NA</span>    7.21  5.84  8.61      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>   <span style="color: #BB0000;">NA</span>      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>        2 tlc     <span style="color: #BB0000;">NA</span>    5.28  4.27  6.41      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>   <span style="color: #BB0000;">NA</span>      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more rows</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Carry identifier columns through</span></span></span>
+<span class="r-in"><span><span class="va">patient</span><span class="op">$</span><span class="va">mrn</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A001"</span>, <span class="st">"A002"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">patient</span><span class="op">$</span><span class="va">visit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2026-01-05"</span>, <span class="st">"2026-02-10"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="pft_interpret.html">pft_interpret</a></span><span class="op">(</span><span class="va">patient</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pft_long</span><span class="op">(</span><span class="va">result</span>, id <span class="op">=</span> <span class="va">mrn</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 26 × 11</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    mrn   .patient measure year   pred   lln   uln measured zscore pctpred</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> A001         1 fev1    2022  3.87  2.94  4.75       2.5  -<span style="color: #BB0000;">2.39</span>    64.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> A002         2 fev1    2022  2.47  1.77  3.12       1.8  -<span style="color: #BB0000;">1.58</span>    73.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> A001         1 fvc     2022  4.81  3.68  5.95       3.8  -<span style="color: #BB0000;">1.47</span>    79.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> A002         2 fvc     2022  3.10  2.25  3.97       2.4  -<span style="color: #BB0000;">1.36</span>    77.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> A001         1 fev1fvc 2022  0.803 0.696 0.891     <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> A002         2 fev1fvc 2022  0.797 0.676 0.894     <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> A001         1 frc     <span style="color: #BB0000;">NA</span>    3.39  2.32  4.75      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> A002         2 frc     <span style="color: #BB0000;">NA</span>    2.82  2.00  3.85      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> A001         1 tlc     <span style="color: #BB0000;">NA</span>    7.21  5.84  8.61      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> A002         2 tlc     <span style="color: #BB0000;">NA</span>    5.28  4.27  6.41      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: severity &lt;chr&gt;</span></span>
+<span class="r-in"><span><span class="fu">pft_long</span><span class="op">(</span><span class="va">result</span>, id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">mrn</span>, <span class="va">visit</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 26 × 12</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    mrn   visit      .patient measure year   pred   lln   uln measured zscore</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> A001  2026-01-05        1 fev1    2022  3.87  2.94  4.75       2.5  -<span style="color: #BB0000;">2.39</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> A002  2026-02-10        2 fev1    2022  2.47  1.77  3.12       1.8  -<span style="color: #BB0000;">1.58</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> A001  2026-01-05        1 fvc     2022  4.81  3.68  5.95       3.8  -<span style="color: #BB0000;">1.47</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> A002  2026-02-10        2 fvc     2022  3.10  2.25  3.97       2.4  -<span style="color: #BB0000;">1.36</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> A001  2026-01-05        1 fev1fvc 2022  0.803 0.696 0.891     <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> A002  2026-02-10        2 fev1fvc 2022  0.797 0.676 0.894     <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> A001  2026-01-05        1 frc     <span style="color: #BB0000;">NA</span>    3.39  2.32  4.75      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> A002  2026-02-10        2 frc     <span style="color: #BB0000;">NA</span>    2.82  2.00  3.85      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> A001  2026-01-05        1 tlc     <span style="color: #BB0000;">NA</span>    7.21  5.84  8.61      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> A002  2026-02-10        2 tlc     <span style="color: #BB0000;">NA</span>    5.28  4.27  6.41      <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 2 more variables: pctpred &lt;dbl&gt;, severity &lt;chr&gt;</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

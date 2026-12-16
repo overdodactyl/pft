@@ -1,5 +1,12 @@
 # Changelog
 
+## pft (development version)
+
+- [`pft_long()`](https://overdodactyl.github.io/pft/reference/pft_long.md)
+  gains an `id` argument to carry one or more input columns (e.g. a
+  patient or visit identifier) into the long output, alongside
+  `.patient` ([\#12](https://github.com/overdodactyl/pft/issues/12)).
+
 ## pft 1.1.0
 
 Minor release with one behaviour change: a bare `"Asian"` race value is
