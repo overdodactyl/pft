@@ -124,7 +124,10 @@
 #' "pft_message_reference_skipped")`.
 #'
 #' Diffusion units follow `SI.units`; measured diffusion columns must
-#' already be in that unit system (see [pft_diffusion()]).
+#' already be in that unit system, and the column name declares it
+#' (`dlco_measured` / `kco_tr_measured` are traditional units,
+#' `tlco_measured` / `kco_si_measured` are SI). [pft_diffusion()]
+#' reports the columns it read, and any it ignored, as messages.
 #'
 #' No fixed number of decimal places is required for any numeric
 #' input. `pft` does not screen measured values for physiologic

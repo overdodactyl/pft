@@ -44,6 +44,14 @@ Columns that belong to the other system are ignored (for example,
 entered in the wrong units under the right column name cannot be
 detected and will give incorrect z-scores. VA is in litres either way.
 
+DLCO and TLCO are the same measurement (as are `kco_tr` and `kco_si`),
+so the measured column name is the unit declaration. `pft_diffusion()`
+emits a message stating which measured columns it read and in what
+units (class `pft_message_diffusion_units`), and another when a column
+from the other system is present without its counterpart (class
+`pft_message_diffusion_ignored`). Silence either with
+`suppressMessages(..., classes = )`.
+
 ## Source population
 
 The GLI 2017 source publication describes its reference equations as

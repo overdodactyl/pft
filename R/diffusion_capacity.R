@@ -52,12 +52,24 @@
 #' | `FALSE` (default) | `dlco_measured`, `kco_tr_measured`, `va_measured` | mL/min/mmHg, mL/min/mmHg/L, L        |
 #' | `TRUE`            | `tlco_measured`, `kco_si_measured`, `va_measured` | mmol/min/kPa, mmol/min/kPa/L, L      |
 #'
+#' DLCO and TLCO are the same measurement, as are `kco_tr` and
+#' `kco_si`: the measured column name is the unit declaration.
 #' Measured columns belonging to the other unit system are left
 #' untouched and do not produce z-scores (for example, a
 #' `dlco_measured` column is ignored when `SI.units = TRUE`). Supplying
 #' values in the wrong units under the right column name (for example,
 #' SI values in `dlco_measured`) cannot be detected and will produce
 #' incorrect z-scores and percent-predicted values.
+#'
+#' Two classed messages report what was done:
+#'
+#' * `pft_message_diffusion_units` states which measured DLCO/TLCO and
+#'   KCO columns were read and the units they were read as.
+#' * `pft_message_diffusion_ignored` is emitted when a measured column
+#'   from the other unit system is present and its counterpart for the
+#'   selected system is not, naming the column and units expected.
+#'
+#' Silence either with `suppressMessages(..., classes = )`.
 #'
 #' @section Applicability (source population):
 #' The GLI 2017 source publication describes its TLCO/DLCO reference
@@ -160,6 +172,8 @@ pft_diffusion <- function(data, SI.units = FALSE,
     keep_cols <- c(2, 4, 5)
   }
 
+  inform_diffusion_units(colnames(data), SI.units)
+
   bind_lms_outputs(
     data,
     M = mat$M[, keep_cols, drop = FALSE],
@@ -169,4 +183,62 @@ pft_diffusion <- function(data, SI.units = FALSE,
     upper = mat$upper[, keep_cols, drop = FALSE],
     measures = measures
   )
+}
+
+# Measured diffusion columns whose name declares the unit system, in
+# matching order across the two systems. VA is litres in both and so is
+# not listed.
+DIFFUSION_MEASURED_UNITS <- list(
+  traditional = c(dlco_measured   = "mL/min/mmHg",
+                  kco_tr_measured = "mL/min/mmHg/L"),
+  si          = c(tlco_measured   = "mmol/min/kPa",
+                  kco_si_measured = "mmol/min/kPa/L")
+)
+
+# Report which measured diffusion columns are read (and as what units)
+# and which are ignored because they belong to the other unit system.
+# Only reports: units are not detected from the values and nothing is
+# converted or renamed. Both messages are classed so they can be muted
+# with suppressMessages(..., classes = ).
+inform_diffusion_units <- function(data_names, SI.units) {
+  active <- DIFFUSION_MEASURED_UNITS[[if (SI.units) "si" else "traditional"]]
+  other  <- DIFFUSION_MEASURED_UNITS[[if (SI.units) "traditional" else "si"]]
+  flag   <- sprintf("`SI.units = %s`", SI.units)
+
+  read <- names(active) %in% data_names
+  if (any(read)) {
+    rlang::inform(
+      c(
+        sprintf(
+          "pft_diffusion(): reading %s (%s).",
+          paste(sprintf("`%s` as %s", names(active)[read], active[read]),
+                collapse = ", "),
+          flag
+        ),
+        i = "Values are used as supplied; units are not detected or converted."
+      ),
+      class = "pft_message_diffusion_units"
+    )
+  }
+
+  ignored <- names(other) %in% data_names & !read
+  if (any(ignored)) {
+    rlang::inform(
+      c(
+        sprintf(
+          "pft_diffusion(): %s ignored under %s.",
+          paste(sprintf("`%s`", names(other)[ignored]), collapse = ", "),
+          flag
+        ),
+        i = sprintf(
+          "Expected %s.",
+          paste(sprintf("`%s` (%s)", names(active)[ignored], active[ignored]),
+                collapse = ", ")
+        ),
+        i = "The measured column name declares the units; see ?pft_diffusion."
+      ),
+      class = "pft_message_diffusion_ignored"
+    )
+  }
+  invisible(NULL)
 }
