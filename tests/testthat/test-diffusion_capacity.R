@@ -217,3 +217,68 @@ test_that("pft_diffusion (SI) emits TLCO + KCO_SI + VA columns", {
                 "va_pred","va_lln","va_uln")
   expect_true(all(expected %in% colnames(out)))
 })
+
+## --- Unit-reporting messages (#14) ----------------------------------------
+
+test_that("diffusion: reports measured columns read, with units", {
+  d <- data.frame(sex = "M", age = 45, height = 175,
+                  dlco_measured = 25, kco_tr_measured = 4, va_measured = 6)
+  cnd <- rlang::catch_cnd(pft_diffusion(d), "pft_message_diffusion_units")
+  msg <- conditionMessage(cnd)
+  expect_match(msg, "`dlco_measured` as mL/min/mmHg", fixed = TRUE)
+  expect_match(msg, "`kco_tr_measured` as mL/min/mmHg/L", fixed = TRUE)
+  expect_match(msg, "SI.units = FALSE", fixed = TRUE)
+
+  d_si <- data.frame(sex = "M", age = 45, height = 175, tlco_measured = 8)
+  cnd <- rlang::catch_cnd(pft_diffusion(d_si, SI.units = TRUE),
+                          "pft_message_diffusion_units")
+  msg <- conditionMessage(cnd)
+  expect_match(msg, "`tlco_measured` as mmol/min/kPa", fixed = TRUE)
+  expect_no_match(msg, "kco_si_measured", fixed = TRUE)
+})
+
+test_that("diffusion: reports a measured column from the other unit system", {
+  d <- data.frame(sex = "M", age = 45, height = 175, dlco_measured = 25)
+  expect_no_message(pft_diffusion(d, SI.units = TRUE),
+                    class = "pft_message_diffusion_units")
+  cnd <- rlang::catch_cnd(pft_diffusion(d, SI.units = TRUE),
+                          "pft_message_diffusion_ignored")
+  msg <- conditionMessage(cnd)
+  expect_match(msg, "`dlco_measured` ignored under `SI.units = TRUE`",
+               fixed = TRUE)
+  expect_match(msg, "`tlco_measured` (mmol/min/kPa)", fixed = TRUE)
+
+  d_si <- data.frame(sex = "M", age = 45, height = 175,
+                     tlco_measured = 8, kco_si_measured = 1.4)
+  cnd <- rlang::catch_cnd(pft_diffusion(d_si),
+                          "pft_message_diffusion_ignored")
+  msg <- conditionMessage(cnd)
+  expect_match(msg, "`tlco_measured`, `kco_si_measured` ignored",
+               fixed = TRUE)
+  expect_match(msg, "`kco_tr_measured` (mL/min/mmHg/L)", fixed = TRUE)
+})
+
+test_that("diffusion: no ignored-column message when both systems supplied", {
+  d <- data.frame(sex = "M", age = 45, height = 175,
+                  dlco_measured = 25, tlco_measured = 8)
+  expect_no_message(pft_diffusion(d),
+                    class = "pft_message_diffusion_ignored")
+  expect_no_message(pft_diffusion(d, SI.units = TRUE),
+                    class = "pft_message_diffusion_ignored")
+})
+
+test_that("diffusion: silent without measured DLCO/TLCO or KCO columns", {
+  d <- data.frame(sex = "M", age = 45, height = 175, va_measured = 6)
+  expect_no_message(pft_diffusion(d))
+  expect_no_message(pft_diffusion(d, SI.units = TRUE))
+})
+
+test_that("diffusion: unit messages do not change computed values", {
+  d <- data.frame(sex = "M", age = 45, height = 175, dlco_measured = 25)
+  out <- suppressMessages(pft_diffusion(d),
+                          classes = "pft_message_diffusion_units")
+  expect_true("dlco_zscore" %in% colnames(out))
+  out_si <- suppressMessages(pft_diffusion(d, SI.units = TRUE),
+                             classes = "pft_message_diffusion_ignored")
+  expect_false(any(c("dlco_zscore", "tlco_zscore") %in% colnames(out_si)))
+})

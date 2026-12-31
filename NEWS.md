@@ -4,6 +4,15 @@
   columns (e.g. a patient or visit identifier) into the long output,
   alongside `.patient` (#12).
 
+* `pft_diffusion()` (and so `pft_interpret()`) now reports which
+  measured diffusion columns it read and in what units, and reports a
+  measured column from the other unit system that was ignored (e.g.
+  `dlco_measured` under `SI.units = TRUE`), naming the column and
+  units expected. Both are classed messages
+  (`pft_message_diffusion_units`, `pft_message_diffusion_ignored`);
+  computed values are unchanged and units are still not detected or
+  converted (#14).
+
 # pft 1.1.0
 
 Minor release with one behaviour change: a bare `"Asian"` race value

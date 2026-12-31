@@ -140,7 +140,10 @@ the message for a deliberate partial run, use
 \code{suppressMessages(pft_interpret(...), classes = "pft_message_reference_skipped")}.
 
 Diffusion units follow \code{SI.units}; measured diffusion columns must
-already be in that unit system (see \code{\link[=pft_diffusion]{pft_diffusion()}}).
+already be in that unit system, and the column name declares it
+(\code{dlco_measured} / \code{kco_tr_measured} are traditional units,
+\code{tlco_measured} / \code{kco_si_measured} are SI). \code{\link[=pft_diffusion]{pft_diffusion()}}
+reports the columns it read, and any it ignored, as messages.
 
 No fixed number of decimal places is required for any numeric
 input. \code{pft} does not screen measured values for physiologic
