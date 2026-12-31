@@ -313,7 +313,10 @@ map them with the <code>sex</code>, <code>age</code>, and <code>height</code> ar
 the message for a deliberate partial run, use
 <code>suppressMessages(pft_interpret(...), classes = "pft_message_reference_skipped")</code>.</p>
 <p>Diffusion units follow <code>SI.units</code>; measured diffusion columns must
-already be in that unit system (see <code><a href="pft_diffusion.html">pft_diffusion()</a></code>).</p>
+already be in that unit system, and the column name declares it
+(<code>dlco_measured</code> / <code>kco_tr_measured</code> are traditional units,
+<code>tlco_measured</code> / <code>kco_si_measured</code> are SI). <code><a href="pft_diffusion.html">pft_diffusion()</a></code>
+reports the columns it read, and any it ignored, as messages.</p>
 <p>No fixed number of decimal places is required for any numeric
 input. <code>pft</code> does not screen measured values for physiologic
 plausibility or technical quality; see <code><a href="../articles/input-format.html">vignette("input-format")</a></code>.</p>

@@ -90,7 +90,12 @@ Diffusion units are **selected by the caller** with `SI.units`; the
 measured diffusion columns must already be in the selected system. `pft`
 does not infer the unit system from numeric magnitude and does not
 convert measured values between systems. Columns from the other system
-are ignored (e.g. `dlco_measured` under `SI.units = TRUE`). See
+are ignored (e.g. `dlco_measured` under `SI.units = TRUE`). DLCO and
+TLCO are the same measurement, so the column name is the unit
+declaration: SI values belong in `tlco_measured`, traditional values in
+`dlco_measured`.
+[`pft_diffusion()`](https://overdodactyl.github.io/pft/reference/pft_diffusion.md)
+reports the columns it read, and any it ignored, as messages. See
 [`vignette("diffusion-capacity")`](https://overdodactyl.github.io/pft/articles/diffusion-capacity.md).
 
 See the

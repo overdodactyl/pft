@@ -243,7 +243,11 @@ the selected system. <code>pft</code> does not infer the unit system
 from numeric magnitude and does not convert measured values between
 systems. Columns from the other system are ignored
 (e.g. <code>dlco_measured</code> under <code>SI.units = TRUE</code>).
-See <code><a href="../articles/diffusion-capacity.html">vignette("diffusion-capacity")</a></code>.</p>
+DLCO and TLCO are the same measurement, so the column name is the unit
+declaration: SI values belong in <code>tlco_measured</code>, traditional
+values in <code>dlco_measured</code>. <code><a href="../reference/pft_diffusion.html">pft_diffusion()</a></code>
+reports the columns it read, and any it ignored, as messages. See
+<code><a href="../articles/diffusion-capacity.html">vignette("diffusion-capacity")</a></code>.</p>
 <p>See the <a href="glossary.html">Glossary</a> for definitions of every
 measure abbreviation.</p>
 </div>

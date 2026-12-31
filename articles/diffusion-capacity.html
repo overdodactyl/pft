@@ -141,6 +141,14 @@ example, <code>dlco_measured</code> produces no z-score when
 <code>SI.units = TRUE</code>). Values entered in the wrong units under
 the right column name cannot be detected and will give incorrect
 z-scores. VA is in litres either way.</p>
+<p>DLCO and TLCO are the same measurement (as are <code>kco_tr</code>
+and <code>kco_si</code>), so the measured column name is the unit
+declaration. <code><a href="../reference/pft_diffusion.html">pft_diffusion()</a></code> emits a message stating which
+measured columns it read and in what units (class
+<code>pft_message_diffusion_units</code>), and another when a column
+from the other system is present without its counterpart (class
+<code>pft_message_diffusion_ignored</code>). Silence either with
+<code>suppressMessages(..., classes = )</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="source-population">Source population<a class="anchor" aria-label="anchor" href="#source-population"></a>
@@ -164,6 +172,8 @@ your study population before interpreting the outputs.</p>
 <span>  kco_tr_measured <span class="op">=</span> <span class="fl">3.79</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pft_diffusion.html">pft_diffusion</a></span><span class="op">(</span><span class="va">patient</span><span class="op">)</span></span>
+<span><span class="co">#&gt; pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> Values are used as supplied; units are not detected or converted.</span></span>
 <span><span class="va">out</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"dlco|va|kco"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 18</span></span></span>
 <span><span class="co">#&gt;   dlco_measured va_measured kco_tr_measured dlco_pred dlco_lln dlco_uln</span></span>
@@ -298,6 +308,8 @@ standard workflow:</p>
 <span>  kco_tr_measured <span class="op">=</span> <span class="fl">2.86</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pft_interpret.html">pft_interpret</a></span><span class="op">(</span><span class="va">patient2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> Values are used as supplied; units are not detected or converted.</span></span>
 <span><span class="va">r</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ats_classification"</span>, <span class="st">"diffusion_category"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 2</span></span></span>
 <span><span class="co">#&gt;   ats_classification diffusion_category</span></span>
@@ -352,6 +364,8 @@ and count with <code>dplyr</code> directly on a
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pft_interpret.html">pft_interpret</a></span><span class="op">(</span><span class="va">cohort</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sex</span>, <span class="va">diffusion_category</span><span class="op">)</span></span>
+<span><span class="co">#&gt; pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> Values are used as supplied; units are not detected or converted.</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
 <span><span class="co">#&gt;   sex   diffusion_category     n</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>

@@ -193,6 +193,8 @@ preserved_kco <- data.frame(
   va_measured      = 4.6,  kco_tr_measured = 4.5
 )
 r <- pft_interpret(preserved_kco)
+#> pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).
+#> ℹ Values are used as supplied; units are not detected or converted.
 r[, c("ats_classification", "diffusion_category",
        "volume_subpattern")]
 #> # A tibble: 1 × 3

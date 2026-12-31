@@ -313,6 +313,8 @@ patient_dlco <- data.frame(
   kco_tr_measured = 1.0     # also low -> Parenchymal pattern
 )
 pft_interpret(patient_dlco)$diffusion_category
+#> pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).
+#> ℹ Values are used as supplied; units are not detected or converted.
 #> [1] "Parenchymal"
 ```
 

@@ -35,6 +35,15 @@ that belong to the other system are ignored (for example,
 entered in the wrong units under the right column name cannot be
 detected and will give incorrect z-scores. VA is in litres either way.
 
+DLCO and TLCO are the same measurement (as are `kco_tr` and `kco_si`),
+so the measured column name is the unit declaration.
+[`pft_diffusion()`](https://overdodactyl.github.io/pft/reference/pft_diffusion.md)
+emits a message stating which measured columns it read and in what units
+(class `pft_message_diffusion_units`), and another when a column from
+the other system is present without its counterpart (class
+`pft_message_diffusion_ignored`). Silence either with
+`suppressMessages(..., classes = )`.
+
 ### Source population
 
 The GLI 2017 source publication describes its reference equations as
@@ -56,6 +65,8 @@ patient <- data.frame(
   kco_tr_measured = 3.79
 )
 out <- pft_diffusion(patient)
+#> pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).
+#> ℹ Values are used as supplied; units are not detected or converted.
 out[, grep("dlco|va|kco", colnames(out), value = TRUE)]
 #> # A tibble: 1 × 18
 #>   dlco_measured va_measured kco_tr_measured dlco_pred dlco_lln dlco_uln
@@ -164,6 +175,8 @@ patient2 <- data.frame(
   kco_tr_measured = 2.86
 )
 r <- pft_interpret(patient2)
+#> pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).
+#> ℹ Values are used as supplied; units are not detected or converted.
 r[, c("ats_classification", "diffusion_category")]
 #> # A tibble: 1 × 2
 #>   ats_classification diffusion_category
@@ -216,6 +229,8 @@ cohort <- data.frame(
 )
 pft_interpret(cohort) |>
   count(sex, diffusion_category)
+#> pft_diffusion(): reading `dlco_measured` as mL/min/mmHg, `kco_tr_measured` as mL/min/mmHg/L (`SI.units = FALSE`).
+#> ℹ Values are used as supplied; units are not detected or converted.
 #> # A tibble: 5 × 3
 #>   sex   diffusion_category     n
 #>   <chr> <chr>              <int>

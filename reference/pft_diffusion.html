@@ -134,12 +134,20 @@ including units for the <code>&lt;measure&gt;_measured</code> columns.</p>
 <strong>not</strong> infer the unit system from column names or numeric
 magnitude, and it does not convert measured values between unit
 systems. Measured diffusion columns must already be in the selected
-system:</p><table class="table table"><tr><td><code>SI.units</code></td><td>Measured columns read</td><td>Units</td></tr><tr><td><code>FALSE</code> (default)</td><td><code>dlco_measured</code>, <code>kco_tr_measured</code>, <code>va_measured</code></td><td>mL/min/mmHg, mL/min/mmHg/L, L</td></tr><tr><td><code>TRUE</code></td><td><code>tlco_measured</code>, <code>kco_si_measured</code>, <code>va_measured</code></td><td>mmol/min/kPa, mmol/min/kPa/L, L</td></tr></table><p>Measured columns belonging to the other unit system are left
+system:</p><table class="table table"><tr><td><code>SI.units</code></td><td>Measured columns read</td><td>Units</td></tr><tr><td><code>FALSE</code> (default)</td><td><code>dlco_measured</code>, <code>kco_tr_measured</code>, <code>va_measured</code></td><td>mL/min/mmHg, mL/min/mmHg/L, L</td></tr><tr><td><code>TRUE</code></td><td><code>tlco_measured</code>, <code>kco_si_measured</code>, <code>va_measured</code></td><td>mmol/min/kPa, mmol/min/kPa/L, L</td></tr></table><p>DLCO and TLCO are the same measurement, as are <code>kco_tr</code> and
+<code>kco_si</code>: the measured column name is the unit declaration.
+Measured columns belonging to the other unit system are left
 untouched and do not produce z-scores (for example, a
 <code>dlco_measured</code> column is ignored when <code>SI.units = TRUE</code>). Supplying
 values in the wrong units under the right column name (for example,
 SI values in <code>dlco_measured</code>) cannot be detected and will produce
 incorrect z-scores and percent-predicted values.</p>
+<p>Two classed messages report what was done:</p><ul><li><p><code>pft_message_diffusion_units</code> states which measured DLCO/TLCO and
+KCO columns were read and the units they were read as.</p></li>
+<li><p><code>pft_message_diffusion_ignored</code> is emitted when a measured column
+from the other unit system is present and its counterpart for the
+selected system is not, naming the column and units expected.</p></li>
+</ul><p>Silence either with <code>suppressMessages(..., classes = )</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="applicability-source-population-">Applicability (source population)<a class="anchor" aria-label="anchor" href="#applicability-source-population-"></a></h2>

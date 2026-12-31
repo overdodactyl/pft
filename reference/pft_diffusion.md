@@ -93,12 +93,25 @@ diffusion columns must already be in the selected system:
 | `FALSE` (default) | `dlco_measured`, `kco_tr_measured`, `va_measured` | mL/min/mmHg, mL/min/mmHg/L, L |
 | `TRUE` | `tlco_measured`, `kco_si_measured`, `va_measured` | mmol/min/kPa, mmol/min/kPa/L, L |
 
-Measured columns belonging to the other unit system are left untouched
-and do not produce z-scores (for example, a `dlco_measured` column is
-ignored when `SI.units = TRUE`). Supplying values in the wrong units
-under the right column name (for example, SI values in `dlco_measured`)
-cannot be detected and will produce incorrect z-scores and
-percent-predicted values.
+DLCO and TLCO are the same measurement, as are `kco_tr` and `kco_si`:
+the measured column name is the unit declaration. Measured columns
+belonging to the other unit system are left untouched and do not produce
+z-scores (for example, a `dlco_measured` column is ignored when
+`SI.units = TRUE`). Supplying values in the wrong units under the right
+column name (for example, SI values in `dlco_measured`) cannot be
+detected and will produce incorrect z-scores and percent-predicted
+values.
+
+Two classed messages report what was done:
+
+- `pft_message_diffusion_units` states which measured DLCO/TLCO and KCO
+  columns were read and the units they were read as.
+
+- `pft_message_diffusion_ignored` is emitted when a measured column from
+  the other unit system is present and its counterpart for the selected
+  system is not, naming the column and units expected.
+
+Silence either with `suppressMessages(..., classes = )`.
 
 ## Applicability (source population)
 
